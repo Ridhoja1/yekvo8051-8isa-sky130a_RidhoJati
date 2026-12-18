@@ -1,0 +1,10 @@
+{
+  "python_instruction_checks": "PASS",
+  "rtl_reference_status": "PASS",
+  "negative_trap_test": "PASS",
+  "expected_retirement_checks": 72,
+  "simulator": "Icarus Verilog (C:\\oss-cad-suite\\oss-cad-suite\\bin\\iverilog.EXE)",
+  "vcd_waveform": "yekvo8_sim.vcd",
+  "gtkw_preset": "yekvo8_sim.gtkw",
+  "scope": "8-ISA 8051 dot-product subset; 4 workloads (72 retirements) + unsupported opcode trap test"
+}

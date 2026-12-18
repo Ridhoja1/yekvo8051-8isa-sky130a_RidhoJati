@@ -1,0 +1,113 @@
+OpenSTA 2.7.0 GITDIR-NOT Copyright (c) 2025, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+=== WORST MAX PATH (SETUP, 25ns / 40MHz) ===
+Warning: sta_25ns.tcl line 1, unknown field nets.
+Startpoint: _7376_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _6322_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ _7376_/CLK (sky130_fd_sc_hd__dfxtp_1)
+     7    0.015    0.147    0.361    0.361 ^ _7376_/Q (sky130_fd_sc_hd__dfxtp_1)
+                   0.147    0.000    0.361 ^ _3202_/A_N (sky130_fd_sc_hd__and4b_1)
+     4    0.008    0.064    0.237    0.598 v _3202_/X (sky130_fd_sc_hd__and4b_1)
+                   0.064    0.000    0.598 v _3203_/B (sky130_fd_sc_hd__nand2_1)
+     2    0.004    0.056    0.078    0.676 ^ _3203_/Y (sky130_fd_sc_hd__nand2_1)
+                   0.056    0.000    0.676 ^ _3205_/SLEEP (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+    15    0.061    0.564    0.459    1.134 ^ _3205_/X (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+                   0.564    0.000    1.134 ^ _3226_/S (sky130_fd_sc_hd__mux2i_1)
+   491    0.953   19.141   14.248   15.383 ^ _3226_/Y (sky130_fd_sc_hd__mux2i_1)
+                  19.141    0.000   15.383 ^ _3321_/S1 (sky130_fd_sc_hd__mux4_2)
+     1    0.002    0.505    2.234   17.617 ^ _3321_/X (sky130_fd_sc_hd__mux4_2)
+                   0.505    0.000   17.617 ^ _3356_/A2 (sky130_fd_sc_hd__o21ai_0)
+     1    0.002    0.407    0.118   17.735 v _3356_/Y (sky130_fd_sc_hd__o21ai_0)
+                   0.407    0.000   17.735 v _3357_/A2 (sky130_fd_sc_hd__o21ai_0)
+     1    0.002    0.152    0.253   17.987 ^ _3357_/Y (sky130_fd_sc_hd__o21ai_0)
+                   0.152    0.000   17.987 ^ _3358_/A2 (sky130_fd_sc_hd__o21ai_0)
+     1    0.002    0.162    0.087   18.075 v _3358_/Y (sky130_fd_sc_hd__o21ai_0)
+                   0.162    0.000   18.075 v _3359_/B1 (sky130_fd_sc_hd__a31oi_1)
+     1    0.002    0.159    0.174   18.249 ^ _3359_/Y (sky130_fd_sc_hd__a31oi_1)
+                   0.159    0.000   18.249 ^ _3408_/B1 (sky130_fd_sc_hd__a21oi_1)
+     1    0.002    0.076    0.054   18.303 v _3408_/Y (sky130_fd_sc_hd__a21oi_1)
+                   0.076    0.000   18.303 v _3410_/B (sky130_fd_sc_hd__nand2_1)
+     1    0.002    0.052    0.067   18.370 ^ _3410_/Y (sky130_fd_sc_hd__nand2_1)
+                   0.052    0.000   18.370 ^ _3411_/B1 (sky130_fd_sc_hd__o21ai_0)
+     4    0.011    0.156    0.146   18.516 v _3411_/Y (sky130_fd_sc_hd__o21ai_0)
+                   0.156    0.000   18.516 v _6222_/A1 (sky130_fd_sc_hd__a21oi_1)
+     1    0.002    0.101    0.156   18.673 ^ _6222_/Y (sky130_fd_sc_hd__a21oi_1)
+                   0.101    0.000   18.673 ^ _6223_/B1 (sky130_fd_sc_hd__a21oi_1)
+     4    0.009    0.135    0.077   18.750 v _6223_/Y (sky130_fd_sc_hd__a21oi_1)
+                   0.135    0.000   18.750 v _6224_/A (sky130_fd_sc_hd__clkinv_1)
+   125    0.236    1.303    0.968   19.718 ^ _6224_/Y (sky130_fd_sc_hd__clkinv_1)
+                   1.303    0.000   19.718 ^ _6322_/D (sky130_fd_sc_hd__edfxtp_1)
+                                    19.718   data arrival time
+
+                   0.000   25.000   25.000   clock clk (rise edge)
+                            0.000   25.000   clock network delay (ideal)
+                            0.000   25.000   clock reconvergence pessimism
+                                    25.000 ^ _6322_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                           -0.389   24.611   library setup time
+                                    24.611   data required time
+---------------------------------------------------------------------------------
+                                    24.611   data required time
+                                   -19.718   data arrival time
+---------------------------------------------------------------------------------
+                                     4.892   slack (MET)
+
+
+=== WORST MIN PATH (HOLD) ===
+Startpoint: _7378_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _7378_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _7378_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.294    0.294 v _7378_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.052    0.346 ^ _6008_/Y (sky130_fd_sc_hd__nand2_1)
+   0.049    0.395 v _6009_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.000    0.395 v _7378_/D (sky130_fd_sc_hd__dfxtp_1)
+            0.395   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000   clock reconvergence pessimism
+            0.000 ^ _7378_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.059   -0.059   library hold time
+           -0.059   data required time
+-----------------------------------------------------------
+           -0.059   data required time
+           -0.395   data arrival time
+-----------------------------------------------------------
+            0.453   slack (MET)
+
+
+=== WORST SLACK ===
+worst slack max 4.89
+worst slack min 0.45
+tns max 0.00
+wns max 0.00
+=== VECTORLESS POWER ESTIMATE (activity=0.1) ===
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             2.04e-03   8.97e-06   9.73e-09   2.05e-03  98.1%
+Combinational          1.34e-05   2.71e-05   5.97e-09   4.05e-05   1.9%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  2.05e-03   3.60e-05   1.57e-08   2.09e-03 100.0%
+                          98.3%       1.7%       0.0%
+YEKVO8_STA_COMPLETE

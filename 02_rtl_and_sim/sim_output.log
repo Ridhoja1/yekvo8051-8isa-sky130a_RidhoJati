@@ -1,0 +1,9 @@
+VCD info: dumpfile yekvo8_sim.vcd opened for output.
+WORKLOAD_1_PASS sum8=56 (expected_mod256=56)
+WORKLOAD_2_PASS sum8=86 (expected_mod256=86)
+WORKLOAD_3_PASS sum8=0 (expected_mod256=0)
+WORKLOAD_4_PASS sum8=129 (expected_mod256=129)
+NEGATIVE_TRAP_TEST_PASS opcode=A5 trap=1
+RTL_REFERENCE_PASS checks=72 cycles=256
+tb.v:660: $finish called at 7816000 (1ps)
+

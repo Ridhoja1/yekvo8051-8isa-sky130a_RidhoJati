@@ -1,0 +1,147 @@
+{
+  "program_hex": "E6 87 F0 A4 25 30 F5 30 08 09 DA F4",
+  "program_bytes": 12,
+  "isa_count": 8,
+  "decoder_256_check": "PASS (8 valid, 248 rejected)",
+  "add_exhaustive_check": "PASS (65536 pairs)",
+  "mul_directed_seeded_check": "PASS (256 pairs)",
+  "dff_hold_load_check": "PASS (8 cases)",
+  "symbolic_vs_isa_retirements": 72,
+  "workloads": [
+    {
+      "x": [
+        2,
+        3,
+        4
+      ],
+      "w": [
+        5,
+        6,
+        7
+      ],
+      "retirements": 24,
+      "exact_dot_product": 56,
+      "result_mod256": 56,
+      "final_PC": 12,
+      "final_PSW": 65
+    },
+    {
+      "x": [
+        200,
+        255
+      ],
+      "w": [
+        3,
+        2
+      ],
+      "retirements": 16,
+      "exact_dot_product": 1110,
+      "result_mod256": 86,
+      "final_PC": 12,
+      "final_PSW": 192
+    },
+    {
+      "x": [
+        0
+      ],
+      "w": [
+        255
+      ],
+      "retirements": 8,
+      "exact_dot_product": 0,
+      "result_mod256": 0,
+      "final_PC": 12,
+      "final_PSW": 0
+    },
+    {
+      "x": [
+        127,
+        1,
+        255
+      ],
+      "w": [
+        1,
+        1,
+        255
+      ],
+      "retirements": 24,
+      "exact_dot_product": 65153,
+      "result_mod256": 129,
+      "final_PC": 12,
+      "final_PSW": 0
+    }
+  ],
+  "pdk_liberty_audit": {
+    "status": "LIBERTY_NAMES_FOUND",
+    "liberty_path": "/home/ridhojati/yekvo_runtime/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "liberty_sha256": "8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135",
+    "cells": {
+      "sky130_fd_sc_hd__and2_1": {
+        "role": "AND: partial product / decoder",
+        "area_um2": 6.256,
+        "functions": [
+          "(A&B)"
+        ]
+      },
+      "sky130_fd_sc_hd__conb_1": {
+        "role": "Constant 0/1: increment, tie cells",
+        "area_um2": 3.7536,
+        "functions": [
+          "1",
+          "0"
+        ]
+      },
+      "sky130_fd_sc_hd__dfxtp_1": {
+        "role": "DFF: store one bit",
+        "area_um2": 20.0192,
+        "functions": [
+          "IQ"
+        ]
+      },
+      "sky130_fd_sc_hd__fa_1": {
+        "role": "Full adder: A + B + Cin",
+        "area_um2": 20.0192,
+        "functions": [
+          "(A&B) | (A&CIN) | (B&CIN)",
+          "(A&!B&!CIN) | (!A&B&!CIN) | (!A&!B&CIN) | (A&B&CIN)"
+        ]
+      },
+      "sky130_fd_sc_hd__ha_1": {
+        "role": "Half adder: A + B",
+        "area_um2": 12.512,
+        "functions": [
+          "(A&B)",
+          "(A&!B) | (!A&B)"
+        ]
+      },
+      "sky130_fd_sc_hd__inv_1": {
+        "role": "NOT: invert / decode",
+        "area_um2": 3.7536,
+        "functions": [
+          "(!A)"
+        ]
+      },
+      "sky130_fd_sc_hd__mux2_1": {
+        "role": "MUX: source select / hold",
+        "area_um2": 11.2608,
+        "functions": [
+          "(A0&!S) | (A1&S)"
+        ]
+      },
+      "sky130_fd_sc_hd__or2_1": {
+        "role": "OR: comparator / carry",
+        "area_um2": 6.256,
+        "functions": [
+          "(A) | (B)"
+        ]
+      },
+      "sky130_fd_sc_hd__xor2_1": {
+        "role": "XOR: parity / sum",
+        "area_um2": 8.7584,
+        "functions": [
+          "(A&!B) | (!A&B)"
+        ]
+      }
+    }
+  }
+}

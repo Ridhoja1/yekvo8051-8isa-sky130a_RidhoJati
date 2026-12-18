@@ -1,0 +1,6064 @@
+{
+  "creator": "Yosys 0.71+101 (git sha1 c20ecc62a, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+  "modules": {
+    "yekvo8": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "yekvo8.v:10.1-152.10"
+      },
+      "ports": {
+        "clk": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "rst": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "run": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "host_we": {
+          "direction": "input",
+          "bits": [ 5 ]
+        },
+        "host_addr": {
+          "direction": "input",
+          "bits": [ 6, 7, 8, 9, 10, 11, 12 ]
+        },
+        "host_data": {
+          "direction": "input",
+          "bits": [ 13, 14, 15, 16, 17, 18, 19, 20 ]
+        },
+        "code_addr": {
+          "direction": "output",
+          "bits": [ 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 ]
+        },
+        "code_data": {
+          "direction": "input",
+          "bits": [ 37, 38, 39, 40, 41, 42, 43, 44 ]
+        },
+        "pc": {
+          "direction": "output",
+          "bits": [ 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 ]
+        },
+        "a": {
+          "direction": "output",
+          "bits": [ 45, 46, 47, 48, 49, 50, 51, 52 ]
+        },
+        "b": {
+          "direction": "output",
+          "bits": [ 53, 54, 55, 56, 57, 58, 59, 60 ]
+        },
+        "psw": {
+          "direction": "output",
+          "bits": [ 61, "0", 62, "0", "0", "0", 63, 64 ]
+        },
+        "r0": {
+          "direction": "output",
+          "bits": [ 65, 66, 67, 68, 69, 70, 71, 72 ]
+        },
+        "r1": {
+          "direction": "output",
+          "bits": [ 73, 74, 75, 76, 77, 78, 79, 80 ]
+        },
+        "r2": {
+          "direction": "output",
+          "bits": [ 81, 82, 83, 84, 85, 86, 87, 88 ]
+        },
+        "sum8": {
+          "direction": "output",
+          "bits": [ 89, 90, 91, 92, 93, 94, 95, 96 ]
+        },
+        "retired": {
+          "direction": "output",
+          "bits": [ 97 ]
+        },
+        "trap": {
+          "direction": "output",
+          "bits": [ 98 ]
+        }
+      },
+      "cells": {
+        "$auto$ff.cc:337:slice$1231": {
+          "hide_name": 1,
+          "type": "$sdffe",
+          "parameters": {
+            "CLK_POLARITY": "00000000000000000000000000000001",
+            "EN_POLARITY": "00000000000000000000000000000001",
+            "SRST_POLARITY": "00000000000000000000000000000001",
+            "SRST_VALUE": "00000000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "EN": "input",
+            "Q": "output",
+            "SRST": "input"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 99, 100, 101, 102, 103, 104, 105, 106 ],
+            "EN": [ 107 ],
+            "Q": [ 45, 46, 47, 48, 49, 50, 51, 52 ],
+            "SRST": [ 3 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$1243": {
+          "hide_name": 1,
+          "type": "$sdffe",
+          "parameters": {
+            "CLK_POLARITY": "00000000000000000000000000000001",
+            "EN_POLARITY": "00000000000000000000000000000001",
+            "SRST_POLARITY": "00000000000000000000000000000001",
+            "SRST_VALUE": "00000000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "EN": "input",
+            "Q": "output",
+            "SRST": "input"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 108, 109, 110, 111, 112, 113, 114, 115 ],
+            "EN": [ 116 ],
+            "Q": [ 53, 54, 55, 56, 57, 58, 59, 60 ],
+            "SRST": [ 3 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$1259": {
+          "hide_name": 1,
+          "type": "$sdffe",
+          "parameters": {
+            "CLK_POLARITY": "00000000000000000000000000000001",
+            "EN_POLARITY": "00000000000000000000000000000001",
+            "SRST_POLARITY": "00000000000000000000000000000001",
+            "SRST_VALUE": "0000000000000000",
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "EN": "input",
+            "Q": "output",
+            "SRST": "input"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132 ],
+            "EN": [ 133 ],
+            "Q": [ 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 ],
+            "SRST": [ 3 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$1279": {
+          "hide_name": 1,
+          "type": "$sdffe",
+          "parameters": {
+            "CLK_POLARITY": "00000000000000000000000000000001",
+            "EN_POLARITY": "00000000000000000000000000000001",
+            "SRST_POLARITY": "00000000000000000000000000000001",
+            "SRST_VALUE": "0",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "EN": "input",
+            "Q": "output",
+            "SRST": "input"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 134 ],
+            "EN": [ 107 ],
+            "Q": [ 61 ],
+            "SRST": [ 3 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$1290": {
+          "hide_name": 1,
+          "type": "$sdffe",
+          "parameters": {
+            "CLK_POLARITY": "00000000000000000000000000000001",
+            "EN_POLARITY": "00000000000000000000000000000001",
+            "SRST_POLARITY": "00000000000000000000000000000001",
+            "SRST_VALUE": "0",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "EN": "input",
+            "Q": "output",
+            "SRST": "input"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 135 ],
+            "EN": [ 136 ],
+            "Q": [ 64 ],
+            "SRST": [ 3 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$1299": {
+          "hide_name": 1,
+          "type": "$sdffe",
+          "parameters": {
+            "CLK_POLARITY": "00000000000000000000000000000001",
+            "EN_POLARITY": "00000000000000000000000000000001",
+            "SRST_POLARITY": "00000000000000000000000000000001",
+            "SRST_VALUE": "0",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "EN": "input",
+            "Q": "output",
+            "SRST": "input"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 137 ],
+            "EN": [ 136 ],
+            "Q": [ 62 ],
+            "SRST": [ 3 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$1308": {
+          "hide_name": 1,
+          "type": "$sdffe",
+          "parameters": {
+            "CLK_POLARITY": "00000000000000000000000000000001",
+            "EN_POLARITY": "00000000000000000000000000000001",
+            "SRST_POLARITY": "00000000000000000000000000000001",
+            "SRST_VALUE": "0",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "EN": "input",
+            "Q": "output",
+            "SRST": "input"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 138 ],
+            "EN": [ 139 ],
+            "Q": [ 63 ],
+            "SRST": [ 3 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$1313": {
+          "hide_name": 1,
+          "type": "$sdff",
+          "parameters": {
+            "CLK_POLARITY": "00000000000000000000000000000001",
+            "SRST_POLARITY": "00000000000000000000000000000001",
+            "SRST_VALUE": "0",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output",
+            "SRST": "input"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 140 ],
+            "Q": [ 97 ],
+            "SRST": [ 141 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$1318": {
+          "hide_name": 1,
+          "type": "$sdff",
+          "parameters": {
+            "CLK_POLARITY": "00000000000000000000000000000001",
+            "SRST_POLARITY": "00000000000000000000000000000001",
+            "SRST_VALUE": "0",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output",
+            "SRST": "input"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 142 ],
+            "Q": [ 98 ],
+            "SRST": [ 3 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$1320": {
+          "hide_name": 1,
+          "type": "$sdffe",
+          "parameters": {
+            "CLK_POLARITY": "00000000000000000000000000000001",
+            "EN_POLARITY": "00000000000000000000000000000001",
+            "SRST_POLARITY": "00000000000000000000000000000001",
+            "SRST_VALUE": "00",
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "EN": "input",
+            "Q": "output",
+            "SRST": "input"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 143, 144 ],
+            "EN": [ 145 ],
+            "Q": [ 146, 147 ],
+            "SRST": [ 3 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$1332": {
+          "hide_name": 1,
+          "type": "$sdffe",
+          "parameters": {
+            "CLK_POLARITY": "00000000000000000000000000000001",
+            "EN_POLARITY": "00000000000000000000000000000001",
+            "SRST_POLARITY": "00000000000000000000000000000001",
+            "SRST_VALUE": "00000000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "EN": "input",
+            "Q": "output",
+            "SRST": "input"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 37, 38, 39, 40, 41, 42, 43, 44 ],
+            "EN": [ 148 ],
+            "Q": [ 149, 150, 151, 152, 153, 154, 155, 156 ],
+            "SRST": [ 3 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$1338": {
+          "hide_name": 1,
+          "type": "$sdffe",
+          "parameters": {
+            "CLK_POLARITY": "00000000000000000000000000000001",
+            "EN_POLARITY": "00000000000000000000000000000001",
+            "SRST_POLARITY": "00000000000000000000000000000001",
+            "SRST_VALUE": "00000000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "EN": "input",
+            "Q": "output",
+            "SRST": "input"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 37, 38, 39, 40, 41, 42, 43, 44 ],
+            "EN": [ 157 ],
+            "Q": [ 158, 159, 160, 161, 162, 163, 164, 165 ],
+            "SRST": [ 3 ]
+          }
+        },
+        "$auto$opt_reduce.cc:131:opt_pmux$1220": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 166, 167, 168 ],
+            "Y": [ 169 ]
+          }
+        },
+        "$auto$opt_reduce.cc:131:opt_pmux$1222": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 170, 171, 172, 173, 174, 175, 176, 177 ],
+            "Y": [ 178 ]
+          }
+        },
+        "$auto$opt_reduce.cc:131:opt_pmux$1226": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 171, 172, 173, 177 ],
+            "Y": [ 179 ]
+          }
+        },
+        "$auto$opt_reduce.cc:131:opt_pmux$1228": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 166, 180, 168 ],
+            "Y": [ 181 ]
+          }
+        },
+        "$auto$opt_reduce.cc:131:opt_pmux$1347": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 175, 176 ],
+            "Y": [ 182 ]
+          }
+        },
+        "$auto$proc_memwr.cc:46:proc_memwr$1206": {
+          "hide_name": 1,
+          "type": "$memwr_v2",
+          "parameters": {
+            "ABITS": "00000000000000000000000000000111",
+            "CLK_ENABLE": "1",
+            "CLK_POLARITY": "1",
+            "MEMID": "\\ram",
+            "PORTID": "00000000000000000000000000000000",
+            "PRIORITY_MASK": "",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:78.42-78.69"
+          },
+          "port_directions": {
+            "ADDR": "input",
+            "CLK": "input",
+            "DATA": "input",
+            "EN": "input"
+          },
+          "connections": {
+            "ADDR": [ 183, 184, 185, 186, 187, 188, 189 ],
+            "CLK": [ 2 ],
+            "DATA": [ 190, 191, 192, 193, 194, 195, 196, 197 ],
+            "EN": [ 198, 199, 200, 201, 202, 203, 204, 205 ]
+          }
+        },
+        "$auto$proc_memwr.cc:46:proc_memwr$1207": {
+          "hide_name": 1,
+          "type": "$memwr_v2",
+          "parameters": {
+            "ABITS": "00000000000000000000000000000111",
+            "CLK_ENABLE": "1",
+            "CLK_POLARITY": "1",
+            "MEMID": "\\ram",
+            "PORTID": "00000000000000000000000000000001",
+            "PRIORITY_MASK": "0",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:107.38-107.71"
+          },
+          "port_directions": {
+            "ADDR": "input",
+            "CLK": "input",
+            "DATA": "input",
+            "EN": "input"
+          },
+          "connections": {
+            "ADDR": [ 206, 207, 208, 209, 210, 211, 212 ],
+            "CLK": [ 2 ],
+            "DATA": [ 213, 214, 215, 216, 217, 218, 219, 220 ],
+            "EN": [ 221, 222, 223, 224, 225, 226, 227, 228 ]
+          }
+        },
+        "$auto$proc_memwr.cc:46:proc_memwr$1208": {
+          "hide_name": 1,
+          "type": "$memwr_v2",
+          "parameters": {
+            "ABITS": "00000000000000000000000000000111",
+            "CLK_ENABLE": "1",
+            "CLK_POLARITY": "1",
+            "MEMID": "\\ram",
+            "PORTID": "00000000000000000000000000000010",
+            "PRIORITY_MASK": "00",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:128.38-128.60"
+          },
+          "port_directions": {
+            "ADDR": "input",
+            "CLK": "input",
+            "DATA": "input",
+            "EN": "input"
+          },
+          "connections": {
+            "ADDR": [ 229, 230, 231, 232, 233, 234, 235 ],
+            "CLK": [ 2 ],
+            "DATA": [ 236, 237, 238, 239, 240, 241, 242, 243 ],
+            "EN": [ 244, 245, 246, 247, 248, 249, 250, 251 ]
+          }
+        },
+        "$auto$proc_memwr.cc:46:proc_memwr$1209": {
+          "hide_name": 1,
+          "type": "$memwr_v2",
+          "parameters": {
+            "ABITS": "00000000000000000000000000100000",
+            "CLK_ENABLE": "1",
+            "CLK_POLARITY": "1",
+            "MEMID": "\\ram",
+            "PORTID": "00000000000000000000000000000011",
+            "PRIORITY_MASK": "000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:132.33-132.54"
+          },
+          "port_directions": {
+            "ADDR": "input",
+            "CLK": "input",
+            "DATA": "input",
+            "EN": "input"
+          },
+          "connections": {
+            "ADDR": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "CLK": [ 2 ],
+            "DATA": [ 252, 253, 254, 255, 256, 257, 258, 259 ],
+            "EN": [ 260, 261, 262, 263, 264, 265, 266, 267 ]
+          }
+        },
+        "$auto$proc_memwr.cc:46:proc_memwr$1210": {
+          "hide_name": 1,
+          "type": "$memwr_v2",
+          "parameters": {
+            "ABITS": "00000000000000000000000000100000",
+            "CLK_ENABLE": "1",
+            "CLK_POLARITY": "1",
+            "MEMID": "\\ram",
+            "PORTID": "00000000000000000000000000000100",
+            "PRIORITY_MASK": "0000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:136.33-136.54"
+          },
+          "port_directions": {
+            "ADDR": "input",
+            "CLK": "input",
+            "DATA": "input",
+            "EN": "input"
+          },
+          "connections": {
+            "ADDR": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "CLK": [ 2 ],
+            "DATA": [ 268, 269, 270, 271, 272, 273, 274, 275 ],
+            "EN": [ 276, 277, 278, 279, 280, 281, 282, 283 ]
+          }
+        },
+        "$auto$proc_memwr.cc:46:proc_memwr$1211": {
+          "hide_name": 1,
+          "type": "$memwr_v2",
+          "parameters": {
+            "ABITS": "00000000000000000000000000100000",
+            "CLK_ENABLE": "1",
+            "CLK_POLARITY": "1",
+            "MEMID": "\\ram",
+            "PORTID": "00000000000000000000000000000101",
+            "PRIORITY_MASK": "00000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:140.33-140.54"
+          },
+          "port_directions": {
+            "ADDR": "input",
+            "CLK": "input",
+            "DATA": "input",
+            "EN": "input"
+          },
+          "connections": {
+            "ADDR": [ "0", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "CLK": [ 2 ],
+            "DATA": [ 284, 285, 286, 287, 288, 289, 290, 291 ],
+            "EN": [ 292, 293, 294, 295, 296, 297, 298, 299 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1235": {
+          "hide_name": 1,
+          "type": "$ne",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 300, 175 ],
+            "B": [ "0", "1" ],
+            "Y": [ 301 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1237": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 175, 171, 170 ],
+            "Y": [ 302 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1245": {
+          "hide_name": 1,
+          "type": "$ne",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 300, 176 ],
+            "B": [ "0", "1" ],
+            "Y": [ 303 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1247": {
+          "hide_name": 1,
+          "type": "$ne",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 304, 174 ],
+            "B": [ "1", "1" ],
+            "Y": [ 305 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1249": {
+          "hide_name": 1,
+          "type": "$ne",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 306, 176 ],
+            "B": [ "0", "1" ],
+            "Y": [ 307 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1251": {
+          "hide_name": 1,
+          "type": "$ne",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 306, 174 ],
+            "B": [ "0", "1" ],
+            "Y": [ 308 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1253": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 176, 174, 171 ],
+            "Y": [ 309 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1261": {
+          "hide_name": 1,
+          "type": "$ne",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 180 ],
+            "B": [ "0", "1" ],
+            "Y": [ 310 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1263": {
+          "hide_name": 1,
+          "type": "$ne",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 311, 167 ],
+            "B": [ "0", "1" ],
+            "Y": [ 312 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1265": {
+          "hide_name": 1,
+          "type": "$ne",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 177, 167 ],
+            "B": [ "0", "1" ],
+            "Y": [ 313 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1267": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 166, 180, 167 ],
+            "Y": [ 314 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1281": {
+          "hide_name": 1,
+          "type": "$ne",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 72, 170 ],
+            "B": [ "1", "1" ],
+            "Y": [ 315 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1294": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 175, 171 ],
+            "Y": [ 316 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1324": {
+          "hide_name": 1,
+          "type": "$ne",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 317, 318, 168 ],
+            "B": [ "0", "0", "1" ],
+            "Y": [ 319 ]
+          }
+        },
+        "$auto$simple.cc:214:make_patterns_logic$1326": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 168, 166, 180, 167 ],
+            "Y": [ 320 ]
+          }
+        },
+        "$auto$simple.cc:231:make_patterns_logic$1241": {
+          "hide_name": 1,
+          "type": "$reduce_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 167, 315, 301, 302, 321 ],
+            "Y": [ 107 ]
+          }
+        },
+        "$auto$simple.cc:231:make_patterns_logic$1257": {
+          "hide_name": 1,
+          "type": "$reduce_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000111",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 167, 321, 303, 305, 307, 308, 309 ],
+            "Y": [ 116 ]
+          }
+        },
+        "$auto$simple.cc:231:make_patterns_logic$1271": {
+          "hide_name": 1,
+          "type": "$reduce_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 321, 310, 312, 313, 314 ],
+            "Y": [ 133 ]
+          }
+        },
+        "$auto$simple.cc:231:make_patterns_logic$1298": {
+          "hide_name": 1,
+          "type": "$reduce_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 167, 301, 321, 316 ],
+            "Y": [ 136 ]
+          }
+        },
+        "$auto$simple.cc:231:make_patterns_logic$1312": {
+          "hide_name": 1,
+          "type": "$reduce_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 300, 167, 175, 321 ],
+            "Y": [ 139 ]
+          }
+        },
+        "$auto$simple.cc:231:make_patterns_logic$1330": {
+          "hide_name": 1,
+          "type": "$reduce_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 321, 310, 319, 320 ],
+            "Y": [ 145 ]
+          }
+        },
+        "$auto$simple.cc:231:make_patterns_logic$1336": {
+          "hide_name": 1,
+          "type": "$reduce_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4, 180, 321 ],
+            "Y": [ 148 ]
+          }
+        },
+        "$auto$simple.cc:231:make_patterns_logic$1342": {
+          "hide_name": 1,
+          "type": "$reduce_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 166, 321 ],
+            "Y": [ 157 ]
+          }
+        },
+        "$auto$simple.cc:256:combine_resets$1317": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000011",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3, 98, 322 ],
+            "Y": [ 141 ]
+          }
+        },
+        "$auto$simple.cc:95:create_not$1238": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 98 ],
+            "Y": [ 321 ]
+          }
+        },
+        "$auto$simple.cc:95:create_not$1314": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 167 ],
+            "Y": [ 322 ]
+          }
+        },
+        "$procmux$1000": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 323, 324, 325, 326, 327, 328, 329, 330 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 3 ],
+            "Y": [ 244, 245, 246, 247, 248, 249, 250, 251 ]
+          }
+        },
+        "$procmux$1003": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 331, 332, 333, 334, 335, 336, 337, 338 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 3 ],
+            "Y": [ 236, 237, 238, 239, 240, 241, 242, 243 ]
+          }
+        },
+        "$procmux$1006": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 339, 340, 341, 342, 343, 344, 345 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 3 ],
+            "Y": [ 229, 230, 231, 232, 233, 234, 235 ]
+          }
+        },
+        "$procmux$1009": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 346, 347, 348, 349, 350, 351, 352, 353 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 3 ],
+            "Y": [ 221, 222, 223, 224, 225, 226, 227, 228 ]
+          }
+        },
+        "$procmux$1012": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 354, 355, 356, 357, 358, 359, 360, 361 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 3 ],
+            "Y": [ 213, 214, 215, 216, 217, 218, 219, 220 ]
+          }
+        },
+        "$procmux$1015": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 362, 363, 364, 365, 366, 367, 368 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 3 ],
+            "Y": [ 206, 207, 208, 209, 210, 211, 212 ]
+          }
+        },
+        "$procmux$1018": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 369, 370, 371, 372, 373, 374, 375, 376 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 3 ],
+            "Y": [ 198, 199, 200, 201, 202, 203, 204, 205 ]
+          }
+        },
+        "$procmux$1021": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 377, 378, 379, 380, 381, 382, 383, 384 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 3 ],
+            "Y": [ 190, 191, 192, 193, 194, 195, 196, 197 ]
+          }
+        },
+        "$procmux$1024": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 385, 386, 387, 388, 389, 390, 391 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 3 ],
+            "Y": [ 183, 184, 185, 186, 187, 188, 189 ]
+          }
+        },
+        "$procmux$1050": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000100",
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x" ],
+            "B": [ "0", "0", "1", "1", 392, 393, 394, 395 ],
+            "S": [ 167, 166, 168, 180 ],
+            "Y": [ 143, 144 ]
+          }
+        },
+        "$procmux$1054": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000010",
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:87.74-87.74|yekvo8.v:86.25-90.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x" ],
+            "B": [ "1", "1", "0", "1" ],
+            "S": [ 317, 318 ],
+            "Y": [ 392, 393 ]
+          }
+        },
+        "$procmux$1059": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:77.29-77.33|yekvo8.v:77.25-83.28"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x" ],
+            "B": [ "1", "0" ],
+            "S": [ 4 ],
+            "Y": [ 394, 395 ]
+          }
+        },
+        "$procmux$1069": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000100",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:138.32-138.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1" ],
+            "B": [ "0", 396, 397, 398 ],
+            "S": [ 179, 182, 174, 170 ],
+            "Y": [ 399 ]
+          }
+        },
+        "$procmux$1078": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:118.40-118.50|yekvo8.v:118.36-125.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1" ],
+            "B": [ "0" ],
+            "S": [ 300 ],
+            "Y": [ 396 ]
+          }
+        },
+        "$procmux$1083": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:105.40-105.59|yekvo8.v:105.36-109.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ "1" ],
+            "S": [ 304 ],
+            "Y": [ 397 ]
+          }
+        },
+        "$procmux$1087": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:100.40-100.45|yekvo8.v:100.36-104.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ "1" ],
+            "S": [ 72 ],
+            "Y": [ 398 ]
+          }
+        },
+        "$procmux$1090": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000010",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ 399, 400 ],
+            "S": [ 167, 168 ],
+            "Y": [ 401 ]
+          }
+        },
+        "$procmux$1093": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:87.74-87.74|yekvo8.v:86.25-90.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1" ],
+            "B": [ "0" ],
+            "S": [ 178 ],
+            "Y": [ 400 ]
+          }
+        },
+        "$procmux$1094_ANY": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:87.74-87.74|yekvo8.v:86.25-90.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 170, 171, 172, 173 ],
+            "Y": [ 317 ]
+          }
+        },
+        "$procmux$1094_CMP2": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:87.74-87.74|yekvo8.v:86.25-90.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 149, 150, 151, 152, 153, 154, 155, 156 ],
+            "B": [ "0", "0", "0", "1", "0", "0", "0", "0" ],
+            "Y": [ 172 ]
+          }
+        },
+        "$procmux$1094_CMP3": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:87.74-87.74|yekvo8.v:86.25-90.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 149, 150, 151, 152, 153, 154, 155, 156 ],
+            "B": [ "1", "0", "0", "1", "0", "0", "0", "0" ],
+            "Y": [ 173 ]
+          }
+        },
+        "$procmux$1095_ANY": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:86.34-86.34|yekvo8.v:86.25-90.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 174, 175, 176, 177 ],
+            "Y": [ 318 ]
+          }
+        },
+        "$procmux$1096_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:84.24-84.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 146, 147 ],
+            "B": [ "1", "0" ],
+            "Y": [ 168 ]
+          }
+        },
+        "$procmux$1097": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 401 ],
+            "B": [ "1" ],
+            "S": [ 98 ],
+            "Y": [ 142 ]
+          }
+        },
+        "$procmux$1104": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:138.32-138.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "1", "1", "1", "1", "1", "1", "1" ],
+            "S": [ 177 ],
+            "Y": [ 402, 403, 404, 405, 406, 407, 408, 409 ]
+          }
+        },
+        "$procmux$1115": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:141.37-141.55|yekvo8.v:141.33-141.73"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425 ],
+            "S": [ 311 ],
+            "Y": [ 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441 ]
+          }
+        },
+        "$procmux$1117": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:138.32-138.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441 ],
+            "S": [ 177 ],
+            "Y": [ 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457 ]
+          }
+        },
+        "$procmux$1118_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:138.32-138.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 149, 150, 151, 152, 153, 154, 155, 156 ],
+            "B": [ "0", "1", "0", "1", "1", "0", "1", "1" ],
+            "Y": [ 177 ]
+          }
+        },
+        "$procmux$1119": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000011",
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489 ],
+            "S": [ 167, 166, 180 ],
+            "Y": [ 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132 ]
+          }
+        },
+        "$procmux$1121_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:91.24-91.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 146, 147 ],
+            "B": [ "0", "1" ],
+            "Y": [ 166 ]
+          }
+        },
+        "$procmux$1123": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:77.29-77.33|yekvo8.v:77.25-83.28"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473 ],
+            "S": [ 4 ],
+            "Y": [ 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489 ]
+          }
+        },
+        "$procmux$1125_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:75.29-75.29|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 146, 147 ],
+            "Y": [ 180 ]
+          }
+        },
+        "$procmux$1137": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:127.37-127.53|yekvo8.v:127.33-128.61"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 45, 46, 47, 48, 49, 50, 51, 52 ],
+            "S": [ 306 ],
+            "Y": [ 490, 491, 492, 493, 494, 495, 496, 497 ]
+          }
+        },
+        "$procmux$1140": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:126.40-126.50|yekvo8.v:126.36-130.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 490, 491, 492, 493, 494, 495, 496, 497 ],
+            "S": [ 300 ],
+            "Y": [ 498, 499, 500, 501, 502, 503, 504, 505 ]
+          }
+        },
+        "$procmux$1142": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000011",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:125.32-125.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521 ],
+            "S": [ 176, 171, 174 ],
+            "Y": [ 108, 109, 110, 111, 112, 113, 114, 115 ]
+          }
+        },
+        "$procmux$1143_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:125.32-125.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 149, 150, 151, 152, 153, 154, 155, 156 ],
+            "B": [ "1", "0", "1", "0", "1", "1", "1", "1" ],
+            "Y": [ 176 ]
+          }
+        },
+        "$procmux$1146": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:106.37-106.53|yekvo8.v:106.33-107.72"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 522, 523, 524, 525, 526, 527, 528, 529 ],
+            "S": [ 306 ],
+            "Y": [ 530, 531, 532, 533, 534, 535, 536, 537 ]
+          }
+        },
+        "$procmux$1149": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:105.40-105.59|yekvo8.v:105.36-109.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 530, 531, 532, 533, 534, 535, 536, 537 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 304 ],
+            "Y": [ 514, 515, 516, 517, 518, 519, 520, 521 ]
+          }
+        },
+        "$procmux$1151_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:104.32-104.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 149, 150, 151, 152, 153, 154, 155, 156 ],
+            "B": [ "1", "1", "1", "0", "0", "0", "0", "1" ],
+            "Y": [ 174 ]
+          }
+        },
+        "$procmux$1166": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:118.40-118.50|yekvo8.v:118.36-125.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 538, 539, 540, 541, 542, 543, 544, 545 ],
+            "S": [ 300 ],
+            "Y": [ 546, 547, 548, 549, 550, 551, 552, 553 ]
+          }
+        },
+        "$procmux$1168": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000011",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:117.32-117.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569 ],
+            "S": [ 175, 171, 170 ],
+            "Y": [ 99, 100, 101, 102, 103, 104, 105, 106 ]
+          }
+        },
+        "$procmux$1169_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:117.32-117.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 149, 150, 151, 152, 153, 154, 155, 156 ],
+            "B": [ "1", "0", "1", "0", "0", "1", "0", "0" ],
+            "Y": [ 175 ]
+          }
+        },
+        "$procmux$1170_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:109.32-109.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 149, 150, 151, 152, 153, 154, 155, 156 ],
+            "B": [ "0", "0", "1", "0", "0", "1", "0", "1" ],
+            "Y": [ 171 ]
+          }
+        },
+        "$procmux$1172": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:100.40-100.45|yekvo8.v:100.36-104.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 570, 571, 572, 573, 574, 575, 576, 577 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 72 ],
+            "Y": [ 562, 563, 564, 565, 566, 567, 568, 569 ]
+          }
+        },
+        "$procmux$1174_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:99.34-99.34|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 149, 150, 151, 152, 153, 154, 155, 156 ],
+            "B": [ "0", "1", "1", "0", "0", "1", "1", "1" ],
+            "Y": [ 170 ]
+          }
+        },
+        "$procmux$1176_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 146, 147 ],
+            "B": [ "1", "1" ],
+            "Y": [ 167 ]
+          }
+        },
+        "$procmux$171": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:127.37-127.53|yekvo8.v:127.33-128.61"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 45, 46, 47, 48, 49, 50, 51, 52 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 306 ],
+            "Y": [ 578, 579, 580, 581, 582, 583, 584, 585 ]
+          }
+        },
+        "$procmux$211": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:126.40-126.50|yekvo8.v:126.36-130.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 586, 587, 588, 589, 590, 591, 592, 593 ],
+            "S": [ 300 ],
+            "Y": [ 594, 595, 596, 597, 598, 599, 600, 601 ]
+          }
+        },
+        "$procmux$228": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:126.40-126.50|yekvo8.v:126.36-130.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 578, 579, 580, 581, 582, 583, 584, 585 ],
+            "S": [ 300 ],
+            "Y": [ 602, 603, 604, 605, 606, 607, 608, 609 ]
+          }
+        },
+        "$procmux$245": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:126.40-126.50|yekvo8.v:126.36-130.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 610, 611, 612, 613, 614, 615, 616 ],
+            "S": [ 300 ],
+            "Y": [ 617, 618, 619, 620, 621, 622, 623 ]
+          }
+        },
+        "$procmux$284": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:118.40-118.50|yekvo8.v:118.36-125.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ 624 ],
+            "S": [ 300 ],
+            "Y": [ 625 ]
+          }
+        },
+        "$procmux$286": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000010",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:117.32-117.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ 625, 626 ],
+            "S": [ 175, 171 ],
+            "Y": [ 137 ]
+          }
+        },
+        "$procmux$306": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:118.40-118.50|yekvo8.v:118.36-125.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ 627 ],
+            "S": [ 300 ],
+            "Y": [ 628 ]
+          }
+        },
+        "$procmux$308": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000010",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:117.32-117.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ 628, "0" ],
+            "S": [ 175, 171 ],
+            "Y": [ 135 ]
+          }
+        },
+        "$procmux$327": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:106.37-106.53|yekvo8.v:106.33-107.72"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 522, 523, 524, 525, 526, 527, 528, 529 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 306 ],
+            "Y": [ 629, 630, 631, 632, 633, 634, 635, 636 ]
+          }
+        },
+        "$procmux$350": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:106.37-106.53|yekvo8.v:106.33-107.72"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 158, 159, 160, 161, 162, 163, 164 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 306 ],
+            "Y": [ 610, 611, 612, 613, 614, 615, 616 ]
+          }
+        },
+        "$procmux$373": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:105.40-105.59|yekvo8.v:105.36-109.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 586, 587, 588, 589, 590, 591, 592, 593 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 304 ],
+            "Y": [ 637, 638, 639, 640, 641, 642, 643, 644 ]
+          }
+        },
+        "$procmux$393": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:105.40-105.59|yekvo8.v:105.36-109.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 629, 630, 631, 632, 633, 634, 635, 636 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 304 ],
+            "Y": [ 645, 646, 647, 648, 649, 650, 651, 652 ]
+          }
+        },
+        "$procmux$413": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:105.40-105.59|yekvo8.v:105.36-109.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 610, 611, 612, 613, 614, 615, 616 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 304 ],
+            "Y": [ 653, 654, 655, 656, 657, 658, 659 ]
+          }
+        },
+        "$procmux$433": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:106.37-106.53|yekvo8.v:106.33-107.72"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1", "1", "1", "1", "1", "1", "1", "1" ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 306 ],
+            "Y": [ 586, 587, 588, 589, 590, 591, 592, 593 ]
+          }
+        },
+        "$procmux$454": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:118.40-118.50|yekvo8.v:118.36-125.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ 660 ],
+            "S": [ 300 ],
+            "Y": [ 661 ]
+          }
+        },
+        "$procmux$456": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000011",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:117.32-117.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x" ],
+            "B": [ 661, 662, 663 ],
+            "S": [ 175, 171, 170 ],
+            "Y": [ 134 ]
+          }
+        },
+        "$procmux$460": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:100.40-100.45|yekvo8.v:100.36-104.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 664 ],
+            "B": [ "x" ],
+            "S": [ 72 ],
+            "Y": [ 663 ]
+          }
+        },
+        "$procmux$472": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:138.32-138.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 538, 539, 540, 541, 542, 543, 544, 545 ],
+            "S": [ 177 ],
+            "Y": [ 665, 666, 667, 668, 669, 670, 671, 672 ]
+          }
+        },
+        "$procmux$484": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:134.32-134.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "1", "1", "1", "1", "1", "1", "1" ],
+            "S": [ 173 ],
+            "Y": [ 673, 674, 675, 676, 677, 678, 679, 680 ]
+          }
+        },
+        "$procmux$496": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:134.32-134.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 538, 539, 540, 541, 542, 543, 544, 545 ],
+            "S": [ 173 ],
+            "Y": [ 681, 682, 683, 684, 685, 686, 687, 688 ]
+          }
+        },
+        "$procmux$509": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:130.32-130.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "1", "1", "1", "1", "1", "1", "1" ],
+            "S": [ 172 ],
+            "Y": [ 689, 690, 691, 692, 693, 694, 695, 696 ]
+          }
+        },
+        "$procmux$522": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:130.32-130.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 538, 539, 540, 541, 542, 543, 544, 545 ],
+            "S": [ 172 ],
+            "Y": [ 697, 698, 699, 700, 701, 702, 703, 704 ]
+          }
+        },
+        "$procmux$536": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:125.32-125.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 594, 595, 596, 597, 598, 599, 600, 601 ],
+            "S": [ 176 ],
+            "Y": [ 705, 706, 707, 708, 709, 710, 711, 712 ]
+          }
+        },
+        "$procmux$550": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:125.32-125.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 602, 603, 604, 605, 606, 607, 608, 609 ],
+            "S": [ 176 ],
+            "Y": [ 713, 714, 715, 716, 717, 718, 719, 720 ]
+          }
+        },
+        "$procmux$564": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:125.32-125.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 617, 618, 619, 620, 621, 622, 623 ],
+            "S": [ 176 ],
+            "Y": [ 721, 722, 723, 724, 725, 726, 727 ]
+          }
+        },
+        "$procmux$581": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:104.32-104.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 637, 638, 639, 640, 641, 642, 643, 644 ],
+            "S": [ 174 ],
+            "Y": [ 728, 729, 730, 731, 732, 733, 734, 735 ]
+          }
+        },
+        "$procmux$598": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:104.32-104.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 645, 646, 647, 648, 649, 650, 651, 652 ],
+            "S": [ 174 ],
+            "Y": [ 736, 737, 738, 739, 740, 741, 742, 743 ]
+          }
+        },
+        "$procmux$615": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:104.32-104.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 653, 654, 655, 656, 657, 658, 659 ],
+            "S": [ 174 ],
+            "Y": [ 744, 745, 746, 747, 748, 749, 750 ]
+          }
+        },
+        "$procmux$630": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:78.33-78.40|yekvo8.v:78.29-78.70"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "1", "1", "1", "1", "1", "1", "1" ],
+            "S": [ 5 ],
+            "Y": [ 751, 752, 753, 754, 755, 756, 757, 758 ]
+          }
+        },
+        "$procmux$647": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:78.33-78.40|yekvo8.v:78.29-78.70"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 13, 14, 15, 16, 17, 18, 19, 20 ],
+            "S": [ 5 ],
+            "Y": [ 759, 760, 761, 762, 763, 764, 765, 766 ]
+          }
+        },
+        "$procmux$664": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:78.33-78.40|yekvo8.v:78.29-78.70"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 5 ],
+            "Y": [ 767, 768, 769, 770, 771, 772, 773 ]
+          }
+        },
+        "$procmux$680": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:77.29-77.33|yekvo8.v:77.25-83.28"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 751, 752, 753, 754, 755, 756, 757, 758 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 4 ],
+            "Y": [ 774, 775, 776, 777, 778, 779, 780, 781 ]
+          }
+        },
+        "$procmux$694": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:77.29-77.33|yekvo8.v:77.25-83.28"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 759, 760, 761, 762, 763, 764, 765, 766 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 4 ],
+            "Y": [ 782, 783, 784, 785, 786, 787, 788, 789 ]
+          }
+        },
+        "$procmux$708": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:77.29-77.33|yekvo8.v:77.25-83.28"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 767, 768, 769, 770, 771, 772, 773 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 4 ],
+            "Y": [ 790, 791, 792, 793, 794, 795, 796 ]
+          }
+        },
+        "$procmux$718": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000010",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 774, 775, 776, 777, 778, 779, 780, 781, "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 180, 169 ],
+            "Y": [ 797, 798, 799, 800, 801, 802, 803, 804 ]
+          }
+        },
+        "$procmux$732": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:75.29-75.29|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 782, 783, 784, 785, 786, 787, 788, 789 ],
+            "S": [ 180 ],
+            "Y": [ 805, 806, 807, 808, 809, 810, 811, 812 ]
+          }
+        },
+        "$procmux$743": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:75.29-75.29|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 790, 791, 792, 793, 794, 795, 796 ],
+            "S": [ 180 ],
+            "Y": [ 813, 814, 815, 816, 817, 818, 819 ]
+          }
+        },
+        "$procmux$751": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000010",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", 402, 403, 404, 405, 406, 407, 408, 409 ],
+            "S": [ 181, 167 ],
+            "Y": [ 820, 821, 822, 823, 824, 825, 826, 827 ]
+          }
+        },
+        "$procmux$762": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 665, 666, 667, 668, 669, 670, 671, 672 ],
+            "S": [ 167 ],
+            "Y": [ 828, 829, 830, 831, 832, 833, 834, 835 ]
+          }
+        },
+        "$procmux$770": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000010",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", 673, 674, 675, 676, 677, 678, 679, 680 ],
+            "S": [ 181, 167 ],
+            "Y": [ 836, 837, 838, 839, 840, 841, 842, 843 ]
+          }
+        },
+        "$procmux$781": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 681, 682, 683, 684, 685, 686, 687, 688 ],
+            "S": [ 167 ],
+            "Y": [ 844, 845, 846, 847, 848, 849, 850, 851 ]
+          }
+        },
+        "$procmux$789": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000010",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", 689, 690, 691, 692, 693, 694, 695, 696 ],
+            "S": [ 181, 167 ],
+            "Y": [ 852, 853, 854, 855, 856, 857, 858, 859 ]
+          }
+        },
+        "$procmux$800": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 697, 698, 699, 700, 701, 702, 703, 704 ],
+            "S": [ 167 ],
+            "Y": [ 860, 861, 862, 863, 864, 865, 866, 867 ]
+          }
+        },
+        "$procmux$808": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000010",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", 705, 706, 707, 708, 709, 710, 711, 712 ],
+            "S": [ 181, 167 ],
+            "Y": [ 868, 869, 870, 871, 872, 873, 874, 875 ]
+          }
+        },
+        "$procmux$819": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 713, 714, 715, 716, 717, 718, 719, 720 ],
+            "S": [ 167 ],
+            "Y": [ 876, 877, 878, 879, 880, 881, 882, 883 ]
+          }
+        },
+        "$procmux$827": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 721, 722, 723, 724, 725, 726, 727 ],
+            "S": [ 167 ],
+            "Y": [ 884, 885, 886, 887, 888, 889, 890 ]
+          }
+        },
+        "$procmux$835": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000010",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", 728, 729, 730, 731, 732, 733, 734, 735 ],
+            "S": [ 181, 167 ],
+            "Y": [ 891, 892, 893, 894, 895, 896, 897, 898 ]
+          }
+        },
+        "$procmux$846": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 736, 737, 738, 739, 740, 741, 742, 743 ],
+            "S": [ 167 ],
+            "Y": [ 899, 900, 901, 902, 903, 904, 905, 906 ]
+          }
+        },
+        "$procmux$854": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:96.24-96.24|yekvo8.v:75.17-148.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 744, 745, 746, 747, 748, 749, 750 ],
+            "S": [ 167 ],
+            "Y": [ 907, 908, 909, 910, 911, 912, 913 ]
+          }
+        },
+        "$procmux$862": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 820, 821, 822, 823, 824, 825, 826, 827 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 98 ],
+            "Y": [ 914, 915, 916, 917, 918, 919, 920, 921 ]
+          }
+        },
+        "$procmux$868": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 828, 829, 830, 831, 832, 833, 834, 835 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 98 ],
+            "Y": [ 922, 923, 924, 925, 926, 927, 928, 929 ]
+          }
+        },
+        "$procmux$874": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 836, 837, 838, 839, 840, 841, 842, 843 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 98 ],
+            "Y": [ 930, 931, 932, 933, 934, 935, 936, 937 ]
+          }
+        },
+        "$procmux$880": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 844, 845, 846, 847, 848, 849, 850, 851 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 98 ],
+            "Y": [ 938, 939, 940, 941, 942, 943, 944, 945 ]
+          }
+        },
+        "$procmux$886": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 852, 853, 854, 855, 856, 857, 858, 859 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 98 ],
+            "Y": [ 946, 947, 948, 949, 950, 951, 952, 953 ]
+          }
+        },
+        "$procmux$892": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 860, 861, 862, 863, 864, 865, 866, 867 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 98 ],
+            "Y": [ 954, 955, 956, 957, 958, 959, 960, 961 ]
+          }
+        },
+        "$procmux$898": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 868, 869, 870, 871, 872, 873, 874, 875 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 98 ],
+            "Y": [ 323, 324, 325, 326, 327, 328, 329, 330 ]
+          }
+        },
+        "$procmux$904": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 876, 877, 878, 879, 880, 881, 882, 883 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 98 ],
+            "Y": [ 331, 332, 333, 334, 335, 336, 337, 338 ]
+          }
+        },
+        "$procmux$910": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 884, 885, 886, 887, 888, 889, 890 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 98 ],
+            "Y": [ 339, 340, 341, 342, 343, 344, 345 ]
+          }
+        },
+        "$procmux$916": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 891, 892, 893, 894, 895, 896, 897, 898 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 98 ],
+            "Y": [ 346, 347, 348, 349, 350, 351, 352, 353 ]
+          }
+        },
+        "$procmux$922": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 899, 900, 901, 902, 903, 904, 905, 906 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 98 ],
+            "Y": [ 354, 355, 356, 357, 358, 359, 360, 361 ]
+          }
+        },
+        "$procmux$928": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 907, 908, 909, 910, 911, 912, 913 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 98 ],
+            "Y": [ 362, 363, 364, 365, 366, 367, 368 ]
+          }
+        },
+        "$procmux$934": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 797, 798, 799, 800, 801, 802, 803, 804 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 98 ],
+            "Y": [ 369, 370, 371, 372, 373, 374, 375, 376 ]
+          }
+        },
+        "$procmux$940": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 805, 806, 807, 808, 809, 810, 811, 812 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 98 ],
+            "Y": [ 377, 378, 379, 380, 381, 382, 383, 384 ]
+          }
+        },
+        "$procmux$946": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000111"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:74.17-74.22|yekvo8.v:74.13-149.16"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 813, 814, 815, 816, 817, 818, 819 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 98 ],
+            "Y": [ 385, 386, 387, 388, 389, 390, 391 ]
+          }
+        },
+        "$procmux$953": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000100",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:138.32-138.32|yekvo8.v:99.25-145.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ "1", 962, 963, 964 ],
+            "S": [ 179, 182, 174, 170 ],
+            "Y": [ 140 ]
+          }
+        },
+        "$procmux$962": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:118.40-118.50|yekvo8.v:118.36-125.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ "1" ],
+            "S": [ 300 ],
+            "Y": [ 962 ]
+          }
+        },
+        "$procmux$967": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:105.40-105.59|yekvo8.v:105.36-109.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1" ],
+            "B": [ "0" ],
+            "S": [ 304 ],
+            "Y": [ 963 ]
+          }
+        },
+        "$procmux$971": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:100.40-100.45|yekvo8.v:100.36-104.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1" ],
+            "B": [ "0" ],
+            "S": [ 72 ],
+            "Y": [ 964 ]
+          }
+        },
+        "$procmux$982": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 914, 915, 916, 917, 918, 919, 920, 921 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 3 ],
+            "Y": [ 292, 293, 294, 295, 296, 297, 298, 299 ]
+          }
+        },
+        "$procmux$985": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 922, 923, 924, 925, 926, 927, 928, 929 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 3 ],
+            "Y": [ 284, 285, 286, 287, 288, 289, 290, 291 ]
+          }
+        },
+        "$procmux$988": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 930, 931, 932, 933, 934, 935, 936, 937 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 3 ],
+            "Y": [ 276, 277, 278, 279, 280, 281, 282, 283 ]
+          }
+        },
+        "$procmux$991": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 938, 939, 940, 941, 942, 943, 944, 945 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 3 ],
+            "Y": [ 268, 269, 270, 271, 272, 273, 274, 275 ]
+          }
+        },
+        "$procmux$994": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 946, 947, 948, 949, 950, 951, 952, 953 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 3 ],
+            "Y": [ 260, 261, 262, 263, 264, 265, 266, 267 ]
+          }
+        },
+        "$procmux$997": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "yekvo8.v:62.13-62.16|yekvo8.v:62.9-150.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 954, 955, 956, 957, 958, 959, 960, 961 ],
+            "B": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "S": [ 3 ],
+            "Y": [ 252, 253, 254, 255, 256, 257, 258, 259 ]
+          }
+        },
+        "$yekvo8.v:102$memrd$119$\\ram": {
+          "hide_name": 1,
+          "type": "$memrd",
+          "parameters": {
+            "ABITS": "00000000000000000000000000000111",
+            "CLK_ENABLE": "00000000000000000000000000000000",
+            "CLK_POLARITY": "00000000000000000000000000000000",
+            "MEMID": "\\ram",
+            "TRANSPARENT": "00000000000000000000000000000000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:102.45-102.48"
+          },
+          "port_directions": {
+            "ADDR": "input",
+            "CLK": "input",
+            "DATA": "output",
+            "EN": "input"
+          },
+          "connections": {
+            "ADDR": [ 65, 66, 67, 68, 69, 70, 71 ],
+            "CLK": [ "x" ],
+            "DATA": [ 570, 571, 572, 573, 574, 575, 576, 577 ],
+            "EN": [ "x" ]
+          }
+        },
+        "$yekvo8.v:102$reduce_xor$120": {
+          "hide_name": 1,
+          "type": "$reduce_xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:102.44-102.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 570, 571, 572, 573, 574, 575, 576, 577 ],
+            "Y": [ 664 ]
+          }
+        },
+        "$yekvo8.v:105$logic_or$122": {
+          "hide_name": 1,
+          "type": "$logic_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:105.40-105.59"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 80 ],
+            "B": [ 965 ],
+            "Y": [ 304 ]
+          }
+        },
+        "$yekvo8.v:107$memrd$131$\\ram": {
+          "hide_name": 1,
+          "type": "$memrd",
+          "parameters": {
+            "ABITS": "00000000000000000000000000000111",
+            "CLK_ENABLE": "00000000000000000000000000000000",
+            "CLK_POLARITY": "00000000000000000000000000000000",
+            "MEMID": "\\ram",
+            "TRANSPARENT": "00000000000000000000000000000000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:107.59-107.62"
+          },
+          "port_directions": {
+            "ADDR": "input",
+            "CLK": "input",
+            "DATA": "output",
+            "EN": "input"
+          },
+          "connections": {
+            "ADDR": [ 73, 74, 75, 76, 77, 78, 79 ],
+            "CLK": [ "x" ],
+            "DATA": [ 522, 523, 524, 525, 526, 527, 528, 529 ],
+            "EN": [ "x" ]
+          }
+        },
+        "$yekvo8.v:114$reduce_or$132": {
+          "hide_name": 1,
+          "type": "$reduce_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:114.44-114.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 506, 507, 508, 509, 510, 511, 512, 513 ],
+            "Y": [ 626 ]
+          }
+        },
+        "$yekvo8.v:115$reduce_xor$133": {
+          "hide_name": 1,
+          "type": "$reduce_xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:115.44-115.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 554, 555, 556, 557, 558, 559, 560, 561 ],
+            "Y": [ 662 ]
+          }
+        },
+        "$yekvo8.v:123$reduce_xor$135": {
+          "hide_name": 1,
+          "type": "$reduce_xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:123.44-123.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 538, 539, 540, 541, 542, 543, 544, 545 ],
+            "Y": [ 660 ]
+          }
+        },
+        "$yekvo8.v:126$logic_not$136": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:126.40-126.50"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 300 ],
+            "Y": [ 965 ]
+          }
+        },
+        "$yekvo8.v:127$eq$140": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:127.37-127.53"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 158, 159, 160, 161, 162, 163, 164, 165 ],
+            "B": [ "0", "0", "0", "0", "1", "1", "1", "1" ],
+            "Y": [ 306 ]
+          }
+        },
+        "$yekvo8.v:141$ne$144": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:141.37-141.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 538, 539, 540, 541, 542, 543, 544, 545 ],
+            "Y": [ 311 ]
+          }
+        },
+        "$yekvo8.v:39$memrd$7$\\ram": {
+          "hide_name": 1,
+          "type": "$memrd",
+          "parameters": {
+            "ABITS": "00000000000000000000000000100000",
+            "CLK_ENABLE": "00000000000000000000000000000000",
+            "CLK_POLARITY": "00000000000000000000000000000000",
+            "MEMID": "\\ram",
+            "TRANSPARENT": "00000000000000000000000000000000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:39.24-39.27"
+          },
+          "port_directions": {
+            "ADDR": "input",
+            "CLK": "input",
+            "DATA": "output",
+            "EN": "input"
+          },
+          "connections": {
+            "ADDR": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "CLK": [ "x" ],
+            "DATA": [ 65, 66, 67, 68, 69, 70, 71, 72 ],
+            "EN": [ "x" ]
+          }
+        },
+        "$yekvo8.v:40$memrd$8$\\ram": {
+          "hide_name": 1,
+          "type": "$memrd",
+          "parameters": {
+            "ABITS": "00000000000000000000000000100000",
+            "CLK_ENABLE": "00000000000000000000000000000000",
+            "CLK_POLARITY": "00000000000000000000000000000000",
+            "MEMID": "\\ram",
+            "TRANSPARENT": "00000000000000000000000000000000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:40.24-40.27"
+          },
+          "port_directions": {
+            "ADDR": "input",
+            "CLK": "input",
+            "DATA": "output",
+            "EN": "input"
+          },
+          "connections": {
+            "ADDR": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "CLK": [ "x" ],
+            "DATA": [ 73, 74, 75, 76, 77, 78, 79, 80 ],
+            "EN": [ "x" ]
+          }
+        },
+        "$yekvo8.v:41$memrd$9$\\ram": {
+          "hide_name": 1,
+          "type": "$memrd",
+          "parameters": {
+            "ABITS": "00000000000000000000000000100000",
+            "CLK_ENABLE": "00000000000000000000000000000000",
+            "CLK_POLARITY": "00000000000000000000000000000000",
+            "MEMID": "\\ram",
+            "TRANSPARENT": "00000000000000000000000000000000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:41.24-41.27"
+          },
+          "port_directions": {
+            "ADDR": "input",
+            "CLK": "input",
+            "DATA": "output",
+            "EN": "input"
+          },
+          "connections": {
+            "ADDR": [ "0", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "CLK": [ "x" ],
+            "DATA": [ 81, 82, 83, 84, 85, 86, 87, 88 ],
+            "EN": [ "x" ]
+          }
+        },
+        "$yekvo8.v:42$memrd$10$\\ram": {
+          "hide_name": 1,
+          "type": "$memrd",
+          "parameters": {
+            "ABITS": "00000000000000000000000000100000",
+            "CLK_ENABLE": "00000000000000000000000000000000",
+            "CLK_POLARITY": "00000000000000000000000000000000",
+            "MEMID": "\\ram",
+            "TRANSPARENT": "00000000000000000000000000000000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:42.24-42.27"
+          },
+          "port_directions": {
+            "ADDR": "input",
+            "CLK": "input",
+            "DATA": "output",
+            "EN": "input"
+          },
+          "connections": {
+            "ADDR": [ "0", "0", "0", "0", "1", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "CLK": [ "x" ],
+            "DATA": [ 89, 90, 91, 92, 93, 94, 95, 96 ],
+            "EN": [ "x" ]
+          }
+        },
+        "$yekvo8.v:46$logic_or$13": {
+          "hide_name": 1,
+          "type": "$logic_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:46.32-46.71"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 966 ],
+            "B": [ 306 ],
+            "Y": [ 300 ]
+          }
+        },
+        "$yekvo8.v:46$lt$11": {
+          "hide_name": 1,
+          "type": "$lt",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:46.33-46.48"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 158, 159, 160, 161, 162, 163, 164, 165 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "1" ],
+            "Y": [ 966 ]
+          }
+        },
+        "$yekvo8.v:47$memrd$15$\\ram": {
+          "hide_name": 1,
+          "type": "$memrd",
+          "parameters": {
+            "ABITS": "00000000000000000000000000000111",
+            "CLK_ENABLE": "00000000000000000000000000000000",
+            "CLK_POLARITY": "00000000000000000000000000000000",
+            "MEMID": "\\ram",
+            "TRANSPARENT": "00000000000000000000000000000000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:47.57-47.60"
+          },
+          "port_directions": {
+            "ADDR": "input",
+            "CLK": "input",
+            "DATA": "output",
+            "EN": "input"
+          },
+          "connections": {
+            "ADDR": [ 158, 159, 160, 161, 162, 163, 164 ],
+            "CLK": [ "x" ],
+            "DATA": [ 967, 968, 969, 970, 971, 972, 973, 974 ],
+            "EN": [ "x" ]
+          }
+        },
+        "$yekvo8.v:47$ternary$16": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:47.32-47.74"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 967, 968, 969, 970, 971, 972, 973, 974 ],
+            "B": [ 53, 54, 55, 56, 57, 58, 59, 60 ],
+            "S": [ 306 ],
+            "Y": [ 975, 976, 977, 978, 979, 980, 981, 982 ]
+          }
+        },
+        "$yekvo8.v:48$mul$17": {
+          "hide_name": 1,
+          "type": "$mul",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:48.32-48.53"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 45, 46, 47, 48, 49, 50, 51, 52, "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 53, 54, 55, 56, 57, 58, 59, 60, "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 554, 555, 556, 557, 558, 559, 560, 561, 506, 507, 508, 509, 510, 511, 512, 513 ]
+          }
+        },
+        "$yekvo8.v:49$ternary$23": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:49.32-51.54"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 983, 984, 985, 986, 987, 988, 989, 990 ],
+            "B": [ 65, 66, 67, 68, 69, 70, 71, 72 ],
+            "S": [ 172 ],
+            "Y": [ 991, 992, 993, 994, 995, 996, 997, 998 ]
+          }
+        },
+        "$yekvo8.v:50$ternary$22": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:50.32-51.54"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 999, 1000, 1001, 1002, 1003, 1004, 1005, 1006 ],
+            "B": [ 73, 74, 75, 76, 77, 78, 79, 80 ],
+            "S": [ 173 ],
+            "Y": [ 983, 984, 985, 986, 987, 988, 989, 990 ]
+          }
+        },
+        "$yekvo8.v:51$ternary$21": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:51.32-51.54"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 45, 46, 47, 48, 49, 50, 51, 52 ],
+            "B": [ 81, 82, 83, 84, 85, 86, 87, 88 ],
+            "S": [ 177 ],
+            "Y": [ 999, 1000, 1001, 1002, 1003, 1004, 1005, 1006 ]
+          }
+        },
+        "$yekvo8.v:52$ternary$27": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:52.32-53.61"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014 ],
+            "B": [ 975, 976, 977, 978, 979, 980, 981, 982 ],
+            "S": [ 175 ],
+            "Y": [ 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022 ]
+          }
+        },
+        "$yekvo8.v:53$ternary$26": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:53.32-53.61"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ "1", "1", "1", "1", "1", "1", "1", "1" ],
+            "S": [ 177 ],
+            "Y": [ 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014 ]
+          }
+        },
+        "$yekvo8.v:54$add$28": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000001001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000001001",
+            "Y_WIDTH": "00000000000000000000000000001001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:54.32-54.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 991, 992, 993, 994, 995, 996, 997, 998, "0" ],
+            "B": [ 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, "0" ],
+            "Y": [ 538, 539, 540, 541, 542, 543, 544, 545, 627 ]
+          }
+        },
+        "$yekvo8.v:56$add$29": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000101"
+          },
+          "attributes": {
+            "src": "yekvo8.v:56.32-56.74"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 45, 46, 47, 48, "0" ],
+            "B": [ 975, 976, 977, 978, "0" ],
+            "Y": [ 1023, 1024, 1025, 1026, 138 ]
+          }
+        },
+        "$yekvo8.v:57$and$33": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:57.32-57.84"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 1027 ],
+            "B": [ 1028 ],
+            "Y": [ 624 ]
+          }
+        },
+        "$yekvo8.v:57$not$31": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:57.33-57.58"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 1029 ],
+            "Y": [ 1027 ]
+          }
+        },
+        "$yekvo8.v:57$xor$30": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:57.35-57.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 52 ],
+            "B": [ 982 ],
+            "Y": [ 1029 ]
+          }
+        },
+        "$yekvo8.v:57$xor$32": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "yekvo8.v:57.63-57.83"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 52 ],
+            "B": [ 545 ],
+            "Y": [ 1028 ]
+          }
+        },
+        "$yekvo8.v:59$add$34": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:59.32-59.47"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 ],
+            "B": [ 158, 159, 160, 161, 162, 163, 164, 165, 165, 165, 165, 165, 165, 165, 165, 165 ],
+            "Y": [ 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425 ]
+          }
+        },
+        "$yekvo8.v:94$add$105": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "yekvo8.v:94.36-94.46"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473 ]
+          }
+        }
+      },
+      "memories": {
+        "ram": {
+          "hide_name": 0,
+          "attributes": {
+            "src": "yekvo8.v:37.15-37.18"
+          },
+          "width": 8,
+          "start_offset": 0,
+          "size": 128
+        }
+      },
+      "netnames": {
+        "$0$memwr$\\ram$yekvo8.v:107$2_ADDR[6:0]$39": {
+          "hide_name": 1,
+          "bits": [ 206, 207, 208, 209, 210, 211, 212 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:107$2_DATA[7:0]$40": {
+          "hide_name": 1,
+          "bits": [ 213, 214, 215, 216, 217, 218, 219, 220 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:107$2_EN[7:0]$41": {
+          "hide_name": 1,
+          "bits": [ 221, 222, 223, 224, 225, 226, 227, 228 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:128$3_ADDR[6:0]$42": {
+          "hide_name": 1,
+          "bits": [ 229, 230, 231, 232, 233, 234, 235 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:128$3_DATA[7:0]$43": {
+          "hide_name": 1,
+          "bits": [ 236, 237, 238, 239, 240, 241, 242, 243 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:128$3_EN[7:0]$44": {
+          "hide_name": 1,
+          "bits": [ 244, 245, 246, 247, 248, 249, 250, 251 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:132$4_DATA[7:0]$45": {
+          "hide_name": 1,
+          "bits": [ 252, 253, 254, 255, 256, 257, 258, 259 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:132$4_EN[7:0]$46": {
+          "hide_name": 1,
+          "bits": [ 260, 261, 262, 263, 264, 265, 266, 267 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:136$5_DATA[7:0]$47": {
+          "hide_name": 1,
+          "bits": [ 268, 269, 270, 271, 272, 273, 274, 275 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:136$5_EN[7:0]$48": {
+          "hide_name": 1,
+          "bits": [ 276, 277, 278, 279, 280, 281, 282, 283 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:140$6_DATA[7:0]$49": {
+          "hide_name": 1,
+          "bits": [ 284, 285, 286, 287, 288, 289, 290, 291 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:140$6_EN[7:0]$50": {
+          "hide_name": 1,
+          "bits": [ 292, 293, 294, 295, 296, 297, 298, 299 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:78$1_ADDR[6:0]$36": {
+          "hide_name": 1,
+          "bits": [ 183, 184, 185, 186, 187, 188, 189 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:78$1_DATA[7:0]$37": {
+          "hide_name": 1,
+          "bits": [ 190, 191, 192, 193, 194, 195, 196, 197 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$0$memwr$\\ram$yekvo8.v:78$1_EN[7:0]$38": {
+          "hide_name": 1,
+          "bits": [ 198, 199, 200, 201, 202, 203, 204, 205 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:107$2_ADDR[6:0]$70": {
+          "hide_name": 1,
+          "bits": [ 362, 363, 364, 365, 366, 367, 368 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:107$2_DATA[7:0]$71": {
+          "hide_name": 1,
+          "bits": [ 354, 355, 356, 357, 358, 359, 360, 361 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:107$2_EN[7:0]$72": {
+          "hide_name": 1,
+          "bits": [ 346, 347, 348, 349, 350, 351, 352, 353 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:128$3_ADDR[6:0]$73": {
+          "hide_name": 1,
+          "bits": [ 339, 340, 341, 342, 343, 344, 345 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:128$3_DATA[7:0]$74": {
+          "hide_name": 1,
+          "bits": [ 331, 332, 333, 334, 335, 336, 337, 338 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:128$3_EN[7:0]$75": {
+          "hide_name": 1,
+          "bits": [ 323, 324, 325, 326, 327, 328, 329, 330 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:132$4_DATA[7:0]$76": {
+          "hide_name": 1,
+          "bits": [ 954, 955, 956, 957, 958, 959, 960, 961 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:132$4_EN[7:0]$77": {
+          "hide_name": 1,
+          "bits": [ 946, 947, 948, 949, 950, 951, 952, 953 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:136$5_DATA[7:0]$78": {
+          "hide_name": 1,
+          "bits": [ 938, 939, 940, 941, 942, 943, 944, 945 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:136$5_EN[7:0]$79": {
+          "hide_name": 1,
+          "bits": [ 930, 931, 932, 933, 934, 935, 936, 937 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:140$6_DATA[7:0]$80": {
+          "hide_name": 1,
+          "bits": [ 922, 923, 924, 925, 926, 927, 928, 929 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:140$6_EN[7:0]$81": {
+          "hide_name": 1,
+          "bits": [ 914, 915, 916, 917, 918, 919, 920, 921 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:78$1_ADDR[6:0]$67": {
+          "hide_name": 1,
+          "bits": [ 385, 386, 387, 388, 389, 390, 391 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:78$1_DATA[7:0]$68": {
+          "hide_name": 1,
+          "bits": [ 377, 378, 379, 380, 381, 382, 383, 384 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$2$memwr$\\ram$yekvo8.v:78$1_EN[7:0]$69": {
+          "hide_name": 1,
+          "bits": [ 369, 370, 371, 372, 373, 374, 375, 376 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:107$2_ADDR[6:0]$85": {
+          "hide_name": 1,
+          "bits": [ 907, 908, 909, 910, 911, 912, 913 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:107$2_DATA[7:0]$86": {
+          "hide_name": 1,
+          "bits": [ 899, 900, 901, 902, 903, 904, 905, 906 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:107$2_EN[7:0]$87": {
+          "hide_name": 1,
+          "bits": [ 891, 892, 893, 894, 895, 896, 897, 898 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:128$3_ADDR[6:0]$88": {
+          "hide_name": 1,
+          "bits": [ 884, 885, 886, 887, 888, 889, 890 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:128$3_DATA[7:0]$89": {
+          "hide_name": 1,
+          "bits": [ 876, 877, 878, 879, 880, 881, 882, 883 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:128$3_EN[7:0]$90": {
+          "hide_name": 1,
+          "bits": [ 868, 869, 870, 871, 872, 873, 874, 875 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:132$4_DATA[7:0]$91": {
+          "hide_name": 1,
+          "bits": [ 860, 861, 862, 863, 864, 865, 866, 867 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:132$4_EN[7:0]$92": {
+          "hide_name": 1,
+          "bits": [ 852, 853, 854, 855, 856, 857, 858, 859 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:136$5_DATA[7:0]$93": {
+          "hide_name": 1,
+          "bits": [ 844, 845, 846, 847, 848, 849, 850, 851 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:136$5_EN[7:0]$94": {
+          "hide_name": 1,
+          "bits": [ 836, 837, 838, 839, 840, 841, 842, 843 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:140$6_DATA[7:0]$95": {
+          "hide_name": 1,
+          "bits": [ 828, 829, 830, 831, 832, 833, 834, 835 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:140$6_EN[7:0]$96": {
+          "hide_name": 1,
+          "bits": [ 820, 821, 822, 823, 824, 825, 826, 827 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:78$1_ADDR[6:0]$82": {
+          "hide_name": 1,
+          "bits": [ 813, 814, 815, 816, 817, 818, 819 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:78$1_DATA[7:0]$83": {
+          "hide_name": 1,
+          "bits": [ 805, 806, 807, 808, 809, 810, 811, 812 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$3$memwr$\\ram$yekvo8.v:78$1_EN[7:0]$84": {
+          "hide_name": 1,
+          "bits": [ 797, 798, 799, 800, 801, 802, 803, 804 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:107$2_ADDR[6:0]$106": {
+          "hide_name": 1,
+          "bits": [ 744, 745, 746, 747, 748, 749, 750 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:107$2_DATA[7:0]$107": {
+          "hide_name": 1,
+          "bits": [ 736, 737, 738, 739, 740, 741, 742, 743 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:107$2_EN[7:0]$108": {
+          "hide_name": 1,
+          "bits": [ 728, 729, 730, 731, 732, 733, 734, 735 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:128$3_ADDR[6:0]$109": {
+          "hide_name": 1,
+          "bits": [ 721, 722, 723, 724, 725, 726, 727 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:128$3_DATA[7:0]$110": {
+          "hide_name": 1,
+          "bits": [ 713, 714, 715, 716, 717, 718, 719, 720 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:128$3_EN[7:0]$111": {
+          "hide_name": 1,
+          "bits": [ 705, 706, 707, 708, 709, 710, 711, 712 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:132$4_DATA[7:0]$112": {
+          "hide_name": 1,
+          "bits": [ 697, 698, 699, 700, 701, 702, 703, 704 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:132$4_EN[7:0]$113": {
+          "hide_name": 1,
+          "bits": [ 689, 690, 691, 692, 693, 694, 695, 696 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:136$5_DATA[7:0]$114": {
+          "hide_name": 1,
+          "bits": [ 681, 682, 683, 684, 685, 686, 687, 688 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:136$5_EN[7:0]$115": {
+          "hide_name": 1,
+          "bits": [ 673, 674, 675, 676, 677, 678, 679, 680 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:140$6_DATA[7:0]$116": {
+          "hide_name": 1,
+          "bits": [ 665, 666, 667, 668, 669, 670, 671, 672 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:140$6_EN[7:0]$117": {
+          "hide_name": 1,
+          "bits": [ 402, 403, 404, 405, 406, 407, 408, 409 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:78$1_ADDR[6:0]$98": {
+          "hide_name": 1,
+          "bits": [ 790, 791, 792, 793, 794, 795, 796 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:78$1_DATA[7:0]$99": {
+          "hide_name": 1,
+          "bits": [ 782, 783, 784, 785, 786, 787, 788, 789 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$4$memwr$\\ram$yekvo8.v:78$1_EN[7:0]$100": {
+          "hide_name": 1,
+          "bits": [ 774, 775, 776, 777, 778, 779, 780, 781 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$5$memwr$\\ram$yekvo8.v:107$2_ADDR[6:0]$123": {
+          "hide_name": 1,
+          "bits": [ 653, 654, 655, 656, 657, 658, 659 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$5$memwr$\\ram$yekvo8.v:107$2_DATA[7:0]$124": {
+          "hide_name": 1,
+          "bits": [ 645, 646, 647, 648, 649, 650, 651, 652 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$5$memwr$\\ram$yekvo8.v:107$2_EN[7:0]$125": {
+          "hide_name": 1,
+          "bits": [ 637, 638, 639, 640, 641, 642, 643, 644 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$5$memwr$\\ram$yekvo8.v:128$3_ADDR[6:0]$137": {
+          "hide_name": 1,
+          "bits": [ 617, 618, 619, 620, 621, 622, 623 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$5$memwr$\\ram$yekvo8.v:128$3_DATA[7:0]$138": {
+          "hide_name": 1,
+          "bits": [ 602, 603, 604, 605, 606, 607, 608, 609 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$5$memwr$\\ram$yekvo8.v:128$3_EN[7:0]$139": {
+          "hide_name": 1,
+          "bits": [ 594, 595, 596, 597, 598, 599, 600, 601 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$5$memwr$\\ram$yekvo8.v:78$1_ADDR[6:0]$101": {
+          "hide_name": 1,
+          "bits": [ 767, 768, 769, 770, 771, 772, 773 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$5$memwr$\\ram$yekvo8.v:78$1_DATA[7:0]$102": {
+          "hide_name": 1,
+          "bits": [ 759, 760, 761, 762, 763, 764, 765, 766 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$5$memwr$\\ram$yekvo8.v:78$1_EN[7:0]$103": {
+          "hide_name": 1,
+          "bits": [ 751, 752, 753, 754, 755, 756, 757, 758 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$6$memwr$\\ram$yekvo8.v:107$2_ADDR[6:0]$127": {
+          "hide_name": 1,
+          "bits": [ 610, 611, 612, 613, 614, 615, 616 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$6$memwr$\\ram$yekvo8.v:107$2_DATA[7:0]$128": {
+          "hide_name": 1,
+          "bits": [ 629, 630, 631, 632, 633, 634, 635, 636 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$6$memwr$\\ram$yekvo8.v:107$2_EN[7:0]$129": {
+          "hide_name": 1,
+          "bits": [ 586, 587, 588, 589, 590, 591, 592, 593 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$6$memwr$\\ram$yekvo8.v:128$3_DATA[7:0]$142": {
+          "hide_name": 1,
+          "bits": [ 578, 579, 580, 581, 582, 583, 584, 585 ],
+          "attributes": {
+            "src": "yekvo8.v:61.5-151.8"
+          }
+        },
+        "$auto$opt_reduce.cc:137:opt_pmux$1213": {
+          "hide_name": 1,
+          "bits": [ 181 ],
+          "attributes": {
+          }
+        },
+        "$auto$opt_reduce.cc:137:opt_pmux$1215": {
+          "hide_name": 1,
+          "bits": [ 179 ],
+          "attributes": {
+          }
+        },
+        "$auto$opt_reduce.cc:137:opt_pmux$1221": {
+          "hide_name": 1,
+          "bits": [ 169 ],
+          "attributes": {
+          }
+        },
+        "$auto$opt_reduce.cc:137:opt_pmux$1223": {
+          "hide_name": 1,
+          "bits": [ 178 ],
+          "attributes": {
+          }
+        },
+        "$auto$opt_reduce.cc:137:opt_pmux$1346": {
+          "hide_name": 1,
+          "bits": [ 182 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3197:Not$1239": {
+          "hide_name": 1,
+          "bits": [ 321 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3197:Not$1315": {
+          "hide_name": 1,
+          "bits": [ 322 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1232": {
+          "hide_name": 1,
+          "bits": [ 315 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1234": {
+          "hide_name": 1,
+          "bits": [ 301 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1236": {
+          "hide_name": 1,
+          "bits": [ 302 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1244": {
+          "hide_name": 1,
+          "bits": [ 303 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1246": {
+          "hide_name": 1,
+          "bits": [ 305 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1248": {
+          "hide_name": 1,
+          "bits": [ 307 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1250": {
+          "hide_name": 1,
+          "bits": [ 308 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1252": {
+          "hide_name": 1,
+          "bits": [ 309 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1260": {
+          "hide_name": 1,
+          "bits": [ 310 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1262": {
+          "hide_name": 1,
+          "bits": [ 312 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1264": {
+          "hide_name": 1,
+          "bits": [ 313 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1266": {
+          "hide_name": 1,
+          "bits": [ 314 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1293": {
+          "hide_name": 1,
+          "bits": [ 316 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1323": {
+          "hide_name": 1,
+          "bits": [ 319 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:213:make_patterns_logic$1325": {
+          "hide_name": 1,
+          "bits": [ 320 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:230:make_patterns_logic$1240": {
+          "hide_name": 1,
+          "bits": [ 107 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:230:make_patterns_logic$1256": {
+          "hide_name": 1,
+          "bits": [ 116 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:230:make_patterns_logic$1270": {
+          "hide_name": 1,
+          "bits": [ 133 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:230:make_patterns_logic$1297": {
+          "hide_name": 1,
+          "bits": [ 136 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:230:make_patterns_logic$1311": {
+          "hide_name": 1,
+          "bits": [ 139 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:230:make_patterns_logic$1329": {
+          "hide_name": 1,
+          "bits": [ 145 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:230:make_patterns_logic$1335": {
+          "hide_name": 1,
+          "bits": [ 148 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:230:make_patterns_logic$1341": {
+          "hide_name": 1,
+          "bits": [ 157 ],
+          "attributes": {
+          }
+        },
+        "$auto$simple.cc:254:combine_resets$1316": {
+          "hide_name": 1,
+          "bits": [ 141 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1029_CMP": {
+          "hide_name": 1,
+          "bits": [ 166 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1043_CMP": {
+          "hide_name": 1,
+          "bits": [ 180 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1050_Y": {
+          "hide_name": 1,
+          "bits": [ 143, 144 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1051_CMP": {
+          "hide_name": 1,
+          "bits": [ 167 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1054_Y": {
+          "hide_name": 1,
+          "bits": [ 392, 393 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1055_CMP": {
+          "hide_name": 1,
+          "bits": [ 170, 171, 172, 173 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1055_CTRL": {
+          "hide_name": 1,
+          "bits": [ 317 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1056_CMP": {
+          "hide_name": 1,
+          "bits": [ 174, 175, 176, 177 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1056_CTRL": {
+          "hide_name": 1,
+          "bits": [ 318 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1057_CMP": {
+          "hide_name": 1,
+          "bits": [ 168 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1059_Y": {
+          "hide_name": 1,
+          "bits": [ 394, 395 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1069_Y": {
+          "hide_name": 1,
+          "bits": [ 399 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1074_Y": {
+          "hide_name": 1,
+          "bits": [ 396 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1075_CMP": {
+          "hide_name": 1,
+          "bits": [ 965 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1083_Y": {
+          "hide_name": 1,
+          "bits": [ 397 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1084_CMP": {
+          "hide_name": 1,
+          "bits": [ 304 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1087_Y": {
+          "hide_name": 1,
+          "bits": [ 398 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1090_Y": {
+          "hide_name": 1,
+          "bits": [ 401 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1093_Y": {
+          "hide_name": 1,
+          "bits": [ 400 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1097_Y": {
+          "hide_name": 1,
+          "bits": [ 142 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1115_Y": {
+          "hide_name": 1,
+          "bits": [ 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1116_CMP": {
+          "hide_name": 1,
+          "bits": [ 311 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1117_Y": {
+          "hide_name": 1,
+          "bits": [ 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1119_Y": {
+          "hide_name": 1,
+          "bits": [ 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1123_Y": {
+          "hide_name": 1,
+          "bits": [ 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1137_Y": {
+          "hide_name": 1,
+          "bits": [ 490, 491, 492, 493, 494, 495, 496, 497 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1138_CMP": {
+          "hide_name": 1,
+          "bits": [ 306 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1140_Y": {
+          "hide_name": 1,
+          "bits": [ 498, 499, 500, 501, 502, 503, 504, 505 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1142_Y": {
+          "hide_name": 1,
+          "bits": [ 108, 109, 110, 111, 112, 113, 114, 115 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1146_Y": {
+          "hide_name": 1,
+          "bits": [ 530, 531, 532, 533, 534, 535, 536, 537 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1149_Y": {
+          "hide_name": 1,
+          "bits": [ 514, 515, 516, 517, 518, 519, 520, 521 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1166_Y": {
+          "hide_name": 1,
+          "bits": [ 546, 547, 548, 549, 550, 551, 552, 553 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1168_Y": {
+          "hide_name": 1,
+          "bits": [ 99, 100, 101, 102, 103, 104, 105, 106 ],
+          "attributes": {
+          }
+        },
+        "$procmux$1172_Y": {
+          "hide_name": 1,
+          "bits": [ 562, 563, 564, 565, 566, 567, 568, 569 ],
+          "attributes": {
+          }
+        },
+        "$procmux$284_Y": {
+          "hide_name": 1,
+          "bits": [ 625 ],
+          "attributes": {
+          }
+        },
+        "$procmux$286_Y": {
+          "hide_name": 1,
+          "bits": [ 137 ],
+          "attributes": {
+          }
+        },
+        "$procmux$306_Y": {
+          "hide_name": 1,
+          "bits": [ 628 ],
+          "attributes": {
+          }
+        },
+        "$procmux$308_Y": {
+          "hide_name": 1,
+          "bits": [ 135 ],
+          "attributes": {
+          }
+        },
+        "$procmux$454_Y": {
+          "hide_name": 1,
+          "bits": [ 661 ],
+          "attributes": {
+          }
+        },
+        "$procmux$456_Y": {
+          "hide_name": 1,
+          "bits": [ 134 ],
+          "attributes": {
+          }
+        },
+        "$procmux$460_Y": {
+          "hide_name": 1,
+          "bits": [ 663 ],
+          "attributes": {
+          }
+        },
+        "$procmux$953_Y": {
+          "hide_name": 1,
+          "bits": [ 140 ],
+          "attributes": {
+          }
+        },
+        "$procmux$958_Y": {
+          "hide_name": 1,
+          "bits": [ 962 ],
+          "attributes": {
+          }
+        },
+        "$procmux$967_Y": {
+          "hide_name": 1,
+          "bits": [ 963 ],
+          "attributes": {
+          }
+        },
+        "$procmux$971_Y": {
+          "hide_name": 1,
+          "bits": [ 964 ],
+          "attributes": {
+          }
+        },
+        "$yekvo8.v:101$memrd$118$\\ram_DATA": {
+          "hide_name": 1,
+          "bits": [ 570, 571, 572, 573, 574, 575, 576, 577 ],
+          "attributes": {
+            "src": "yekvo8.v:101.44-101.47"
+          }
+        },
+        "$yekvo8.v:102$reduce_xor$120_Y": {
+          "hide_name": 1,
+          "bits": [ 664 ],
+          "attributes": {
+            "src": "yekvo8.v:102.44-102.57"
+          }
+        },
+        "$yekvo8.v:106$memrd$130$\\ram_DATA": {
+          "hide_name": 1,
+          "bits": [ 522, 523, 524, 525, 526, 527, 528, 529 ],
+          "attributes": {
+            "src": "yekvo8.v:106.60-106.63"
+          }
+        },
+        "$yekvo8.v:114$reduce_or$132_Y": {
+          "hide_name": 1,
+          "bits": [ 626 ],
+          "attributes": {
+            "src": "yekvo8.v:114.44-114.58"
+          }
+        },
+        "$yekvo8.v:115$reduce_xor$133_Y": {
+          "hide_name": 1,
+          "bits": [ 662 ],
+          "attributes": {
+            "src": "yekvo8.v:115.44-115.57"
+          }
+        },
+        "$yekvo8.v:123$reduce_xor$135_Y": {
+          "hide_name": 1,
+          "bits": [ 660 ],
+          "attributes": {
+            "src": "yekvo8.v:123.44-123.55"
+          }
+        },
+        "$yekvo8.v:46$lt$11_Y": {
+          "hide_name": 1,
+          "bits": [ 966 ],
+          "attributes": {
+            "src": "yekvo8.v:46.33-46.48"
+          }
+        },
+        "$yekvo8.v:47$memrd$15$\\ram_DATA": {
+          "hide_name": 1,
+          "bits": [ 967, 968, 969, 970, 971, 972, 973, 974 ],
+          "attributes": {
+            "src": "yekvo8.v:47.57-47.60"
+          }
+        },
+        "$yekvo8.v:50$ternary$22_Y": {
+          "hide_name": 1,
+          "bits": [ 983, 984, 985, 986, 987, 988, 989, 990 ],
+          "attributes": {
+            "src": "yekvo8.v:50.32-51.54"
+          }
+        },
+        "$yekvo8.v:51$ternary$21_Y": {
+          "hide_name": 1,
+          "bits": [ 999, 1000, 1001, 1002, 1003, 1004, 1005, 1006 ],
+          "attributes": {
+            "src": "yekvo8.v:51.32-51.54"
+          }
+        },
+        "$yekvo8.v:53$ternary$26_Y": {
+          "hide_name": 1,
+          "bits": [ 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014 ],
+          "attributes": {
+            "src": "yekvo8.v:53.32-53.61"
+          }
+        },
+        "$yekvo8.v:57$not$31_Y": {
+          "hide_name": 1,
+          "bits": [ 1027 ],
+          "attributes": {
+            "src": "yekvo8.v:57.33-57.58"
+          }
+        },
+        "$yekvo8.v:57$xor$30_Y": {
+          "hide_name": 1,
+          "bits": [ 1029 ],
+          "attributes": {
+            "src": "yekvo8.v:57.35-57.57"
+          }
+        },
+        "$yekvo8.v:57$xor$32_Y": {
+          "hide_name": 1,
+          "bits": [ 1028 ],
+          "attributes": {
+            "src": "yekvo8.v:57.63-57.83"
+          }
+        },
+        "$yekvo8.v:81$add$104_Y": {
+          "hide_name": 1,
+          "bits": [ 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473 ],
+          "attributes": {
+            "src": "yekvo8.v:81.38-81.48"
+          }
+        },
+        "a": {
+          "hide_name": 0,
+          "bits": [ 45, 46, 47, 48, 49, 50, 51, 52 ],
+          "attributes": {
+            "src": "yekvo8.v:20.24-20.25"
+          }
+        },
+        "alu_lhs": {
+          "hide_name": 0,
+          "bits": [ 991, 992, 993, 994, 995, 996, 997, 998 ],
+          "attributes": {
+            "src": "yekvo8.v:49.17-49.24"
+          }
+        },
+        "alu_result": {
+          "hide_name": 0,
+          "bits": [ 538, 539, 540, 541, 542, 543, 544, 545 ],
+          "attributes": {
+            "src": "yekvo8.v:55.17-55.27"
+          }
+        },
+        "alu_rhs": {
+          "hide_name": 0,
+          "bits": [ 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022 ],
+          "attributes": {
+            "src": "yekvo8.v:52.17-52.24"
+          }
+        },
+        "alu_wide": {
+          "hide_name": 0,
+          "bits": [ 538, 539, 540, 541, 542, 543, 544, 545, 627 ],
+          "attributes": {
+            "src": "yekvo8.v:54.17-54.25"
+          }
+        },
+        "aux_sum": {
+          "hide_name": 0,
+          "bits": [ 1023, 1024, 1025, 1026, 138 ],
+          "attributes": {
+            "src": "yekvo8.v:56.17-56.24"
+          }
+        },
+        "b": {
+          "hide_name": 0,
+          "bits": [ 53, 54, 55, 56, 57, 58, 59, 60 ],
+          "attributes": {
+            "src": "yekvo8.v:21.24-21.25"
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "yekvo8.v:11.24-11.27"
+          }
+        },
+        "code_addr": {
+          "hide_name": 0,
+          "bits": [ 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 ],
+          "attributes": {
+            "src": "yekvo8.v:17.24-17.33"
+          }
+        },
+        "code_data": {
+          "hide_name": 0,
+          "bits": [ 37, 38, 39, 40, 41, 42, 43, 44 ],
+          "attributes": {
+            "src": "yekvo8.v:18.24-18.33"
+          }
+        },
+        "direct_ok": {
+          "hide_name": 0,
+          "bits": [ 300 ],
+          "attributes": {
+            "src": "yekvo8.v:46.17-46.26"
+          }
+        },
+        "direct_value": {
+          "hide_name": 0,
+          "bits": [ 975, 976, 977, 978, 979, 980, 981, 982 ],
+          "attributes": {
+            "src": "yekvo8.v:47.17-47.29"
+          }
+        },
+        "host_addr": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9, 10, 11, 12 ],
+          "attributes": {
+            "src": "yekvo8.v:15.24-15.33"
+          }
+        },
+        "host_data": {
+          "hide_name": 0,
+          "bits": [ 13, 14, 15, 16, 17, 18, 19, 20 ],
+          "attributes": {
+            "src": "yekvo8.v:16.24-16.33"
+          }
+        },
+        "host_we": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "yekvo8.v:14.24-14.31"
+          }
+        },
+        "ir": {
+          "hide_name": 0,
+          "bits": [ 149, 150, 151, 152, 153, 154, 155, 156 ],
+          "attributes": {
+            "src": "yekvo8.v:36.15-36.17"
+          }
+        },
+        "operand": {
+          "hide_name": 0,
+          "bits": [ 158, 159, 160, 161, 162, 163, 164, 165 ],
+          "attributes": {
+            "src": "yekvo8.v:36.19-36.26"
+          }
+        },
+        "ov_add": {
+          "hide_name": 0,
+          "bits": [ 624 ],
+          "attributes": {
+            "src": "yekvo8.v:57.17-57.23"
+          }
+        },
+        "pc": {
+          "hide_name": 0,
+          "bits": [ 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 ],
+          "attributes": {
+            "src": "yekvo8.v:19.24-19.26"
+          }
+        },
+        "pc_target": {
+          "hide_name": 0,
+          "bits": [ 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425 ],
+          "attributes": {
+            "src": "yekvo8.v:59.17-59.26"
+          }
+        },
+        "product": {
+          "hide_name": 0,
+          "bits": [ 554, 555, 556, 557, 558, 559, 560, 561, 506, 507, 508, 509, 510, 511, 512, 513 ],
+          "attributes": {
+            "src": "yekvo8.v:48.17-48.24"
+          }
+        },
+        "psw": {
+          "hide_name": 0,
+          "bits": [ 61, "0", 62, "0", "0", "0", 63, 64 ],
+          "attributes": {
+            "src": "yekvo8.v:22.24-22.27"
+          }
+        },
+        "r0": {
+          "hide_name": 0,
+          "bits": [ 65, 66, 67, 68, 69, 70, 71, 72 ],
+          "attributes": {
+            "src": "yekvo8.v:23.24-23.26"
+          }
+        },
+        "r1": {
+          "hide_name": 0,
+          "bits": [ 73, 74, 75, 76, 77, 78, 79, 80 ],
+          "attributes": {
+            "src": "yekvo8.v:24.24-24.26"
+          }
+        },
+        "r2": {
+          "hide_name": 0,
+          "bits": [ 81, 82, 83, 84, 85, 86, 87, 88 ],
+          "attributes": {
+            "src": "yekvo8.v:25.24-25.26"
+          }
+        },
+        "retired": {
+          "hide_name": 0,
+          "bits": [ 97 ],
+          "attributes": {
+            "src": "yekvo8.v:27.24-27.31"
+          }
+        },
+        "rst": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "yekvo8.v:12.24-12.27"
+          }
+        },
+        "run": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "yekvo8.v:13.24-13.27"
+          }
+        },
+        "signed_rel": {
+          "hide_name": 0,
+          "bits": [ 158, 159, 160, 161, 162, 163, 164, 165, 165, 165, 165, 165, 165, 165, 165, 165 ],
+          "attributes": {
+            "src": "yekvo8.v:58.17-58.27"
+          }
+        },
+        "state": {
+          "hide_name": 0,
+          "bits": [ 146, 147 ],
+          "attributes": {
+            "src": "yekvo8.v:35.15-35.20"
+          }
+        },
+        "sum8": {
+          "hide_name": 0,
+          "bits": [ 89, 90, 91, 92, 93, 94, 95, 96 ],
+          "attributes": {
+            "src": "yekvo8.v:26.24-26.28"
+          }
+        },
+        "trap": {
+          "hide_name": 0,
+          "bits": [ 98 ],
+          "attributes": {
+            "src": "yekvo8.v:28.24-28.28"
+          }
+        }
+      }
+    }
+  }
+}

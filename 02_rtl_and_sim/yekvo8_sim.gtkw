@@ -1,0 +1,21 @@
+[*] GTKWave Save File — yekvo8 (8-ISA 8051 Dot-Product Processor)
+[dumpfile] "yekvo8_sim.vcd"
+[timestart] 0
+@28
+tb.clk
+tb.rst
+tb.run
+tb.retired
+tb.trap
+tb.dut.state[1:0]
+@22
+tb.pc[15:0]
+tb.dut.ir[7:0]
+tb.dut.operand[7:0]
+tb.a[7:0]
+tb.b[7:0]
+tb.psw[7:0]
+tb.r0[7:0]
+tb.r1[7:0]
+tb.r2[7:0]
+tb.sum8[7:0]

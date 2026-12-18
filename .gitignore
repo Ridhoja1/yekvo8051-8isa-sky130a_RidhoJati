@@ -1,0 +1,25 @@
+# Python / virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Simulation compiled binaries & temporary files
+*.vvp
+*.tmp
+*.bak
+*.swp
+
+# Local LibreLane intermediate runs (final sign-off outputs are tracked in 04_asic_gdsii_librelane/)
+runs/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Secrets / credentials
+.env
+*.pem
+*.key
+rclone.conf

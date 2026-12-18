@@ -1,0 +1,2 @@
+QObject::startTimer: Timers can only be used with threads started with QThread
+KLAYOUT_PNG_OK

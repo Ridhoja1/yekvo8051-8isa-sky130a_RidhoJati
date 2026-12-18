@@ -1,0 +1,33 @@
+name: RTL & Pre-RTL Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-yekvo8:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog and Yosys
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y iverilog yosys
+
+      - name: Run Icarus Verilog 72-retirement & trap testbench
+        working-directory: 02_rtl_and_sim
+        run: |
+          iverilog -g2012 -s tb -o ci_test.vvp yekvo8.v tb.v
+          vvp ci_test.vvp | tee ci_sim.log
+          grep -q "RTL_REFERENCE_PASS checks=72" ci_sim.log
+          grep -q "NEGATIVE_TRAP_TEST_PASS" ci_sim.log
+
+      - name: Run Yosys RTL elaboration and lint check
+        working-directory: 02_rtl_and_sim
+        run: |
+          yosys -p "read_verilog yekvo8.v; hierarchy -check -top yekvo8; proc; opt; check -assert; stat"

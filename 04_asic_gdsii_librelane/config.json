@@ -1,0 +1,14 @@
+{
+  "DESIGN_NAME": "yekvo8",
+  "VERILOG_FILES": ["dir::yekvo8.v"],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 25.0,
+  "FP_SIZING": "relative",
+  "FP_CORE_UTIL": 45,
+  "PL_TARGET_DENSITY_PCT": 55,
+  "GRT_ALLOW_CONGESTION": false,
+  "RUN_LINTER": true,
+  "RUN_KLAYOUT_DRC": true,
+  "RUN_MAGIC_DRC": true,
+  "RUN_LVS": true
+}
