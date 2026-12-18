@@ -6,6 +6,7 @@
 ![DRC](https://img.shields.io/badge/Magic%20%26%20KLayout%20DRC-0%20Errors-brightgreen)
 ![LVS](https://img.shields.io/badge/Netgen%20LVS-0%20Errors-brightgreen)
 ![STA](https://img.shields.io/badge/Multi--Corner%20STA%20(9%20PVT)-0%20Violations%20%40%2040%20MHz-brightgreen)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ridhoja1/yekvo8051-8isa-sky130a_RidhoJati/blob/main/notebooks/YEKVO8051_8ISA_SKY130A_Showcase_RidhoJati.ipynb)
 
 Implementasi **end-to-end RTL-to-GDSII** prosesor 8051 subset 8-ISA (`yekvo8`) untuk eksekusi dot product *unsigned* 8-bit pada teknologi **SkyWater SKY130A (`sky130_fd_sc_hd`, 130 nm CMOS, 1.80 V)**.  
 Dirancang oleh **Ridho Prastyojati** (Departemen Teknik Elektro, Universitas Diponegoro) berdasarkan spesifikasi `8051_6cell.ipynb` dan `YEKVO8051_8ISA_TO_DATAPATH_COLAB.ipynb`.
@@ -20,11 +21,11 @@ Dirancang oleh **Ridho Prastyojati** (Departemen Teknik Elektro, Universitas Dip
 
 > **Tape-out Clean Sign-Off:** `0` Magic DRC · `0` KLayout DRC · `0` Route DRC · `0` Netgen LVS · `0` GDS XOR · `0` Antenna violations · `0` Setup/Hold violations across all **9 PVT corners** (`40 MHz` target; $f_{\max,\text{nom}} \approx 85.3\text{ MHz}$, $f_{\max,\text{worst-SS}} \approx 43.0\text{ MHz}$).
 
-### Interactive 3D Silicon Viewer (SKY130A WebGL)
-- **Via GitHub Actions (`3D GDS Viewer` workflow):** otomatis mengemas `04_asic_gdsii_librelane/yekvo8.oas` (`635 KB`, dikonversi via KLayout 0.30.7) menjadi artifact `yekvo8_3d_viewer_bundle` dan men-deploy ke GitHub Pages (begitu repo **Public** & *Settings → Pages → Source: GitHub Actions* aktif):
-  - **Open 3D Viewer:** [gds-viewer.tinytapeout.com (SKY130A)](https://gds-viewer.tinytapeout.com/?pdk=sky130A&model=https%3A%2F%2Fridhoja1.github.io%2Fyekvo8051-8isa-sky130a_RidhoJati%2Fyekvo8.oas)
-  - **Open in Tiny Tapeout Explorer:** [gds-explorer.tinytapeout.com (SKY130A)](https://gds-explorer.tinytapeout.com/viewer?file=https%3A%2F%2Fridhoja1.github.io%2Fyekvo8051-8isa-sky130a_RidhoJati%2Fyekvo8.oas&pdk=sky130A)
-- **Saat repo masih `PRIVATE` (langsung pakai sekarang):** buka [gds-viewer.tinytapeout.com](https://gds-viewer.tinytapeout.com/), pilih PDK `sky130A`, lalu drag-and-drop file [`04_asic_gdsii_librelane/yekvo8.oas`](04_asic_gdsii_librelane/yekvo8.oas) (`635 KB`).
+### Interactive 3D Silicon Viewer & Executable Notebook
+
+- **3D WebGL Layout Viewer (SKY130A):** [Tiny Tapeout 3D GDS Viewer](https://gds-viewer.tinytapeout.com/?pdk=sky130A&model=https%3A%2F%2Fridhoja1.github.io%2Fyekvo8051-8isa-sky130a_RidhoJati%2Fyekvo8.oas) · [Tiny Tapeout GDS Explorer](https://gds-explorer.tinytapeout.com/viewer?file=https%3A%2F%2Fridhoja1.github.io%2Fyekvo8051-8isa-sky130a_RidhoJati%2Fyekvo8.oas&pdk=sky130A)  
+  Offline / local inspection is supported via [`04_asic_gdsii_librelane/yekvo8.oas`](04_asic_gdsii_librelane/yekvo8.oas) (OASIS, `635 KB`, PDK `sky130A`) or [`04_asic_gdsii_librelane/yekvo8.gds`](04_asic_gdsii_librelane/yekvo8.gds) in KLayout.
+- **Interactive Colab Showcase Notebook:** [`notebooks/YEKVO8051_8ISA_SKY130A_Showcase_RidhoJati.ipynb`](notebooks/YEKVO8051_8ISA_SKY130A_Showcase_RidhoJati.ipynb) — self-contained executable notebook covering Pre-RTL verification, live Icarus Verilog simulation & VCD waveform plotting, Yosys elaboration, 9-corner SKY130A sign-off dashboard, GDSII layout inspection, and the 8051-to-NPU MAC precision comparison.
 
 ---
 
@@ -117,6 +118,8 @@ Dirancang oleh **Ridho Prastyojati** (Departemen Teknik Elektro, Universitas Dip
 ├── README.md                                        # Dokumentasi utama & galeri visual GitHub
 ├── README_HASIL_DESAIN_8051.md                      # Laporan teknis lengkap (Bahasa Indonesia)
 ├── LICENSE                                          # MIT License
+├── notebooks/
+│   └── YEKVO8051_8ISA_SKY130A_Showcase_RidhoJati.ipynb  # Interactive Colab end-to-end showcase notebook
 ├── .github/workflows/
 │   ├── rtl_ci.yml                                   # GitHub Actions CI (Icarus Verilog + Yosys)
 │   └── gds_3d_viewer.yml                            # GitHub Actions 3D GDS Viewer + Pages deploy

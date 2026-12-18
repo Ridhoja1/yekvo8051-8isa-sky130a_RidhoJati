@@ -86,15 +86,11 @@ jobs:
           EOF
           else
             cat << 'EOF' >> "$GITHUB_STEP_SUMMARY"
-          # YEKVO8051 (yekvo8) — 3D Viewer Bundle Ready
+          # YEKVO8051 (yekvo8) — 3D Silicon Viewer Artifact
 
-          Artifact `yekvo8_3d_viewer_bundle` (`yekvo8.oas`, `yekvo8.gds`, `gds_render.png`, `index.html`) telah berhasil dibangun.
+          The `yekvo8_3d_viewer_bundle` artifact (`yekvo8.oas`, `yekvo8.gds`, `gds_render.png`, `index.html`) has been packaged for SKY130A 3D WebGL inspection.
 
-          > **Catatan GitHub Pages:** Deploy Pages otomatis aktif begitu repo diubah ke **Public** dan **Settings → Pages → Source** diset ke **GitHub Actions** (lalu klik *Re-run all jobs*).
-          >
-          > **Cara lihat 3D sekarang juga (saat repo masih Private):**
-          > 1. Download `04_asic_gdsii_librelane/yekvo8.oas` (`635 KB`) atau artifact `yekvo8_3d_viewer_bundle`.
-          > 2. Buka [gds-viewer.tinytapeout.com](https://gds-viewer.tinytapeout.com/) (atau [gds-explorer.tinytapeout.com](https://gds-explorer.tinytapeout.com/)).
-          > 3. Pilih PDK **`sky130A`** lalu drag-and-drop `yekvo8.oas`.
+          - **WebGL Inspection:** Load `04_asic_gdsii_librelane/yekvo8.oas` (`sky130A`) in [Tiny Tapeout 3D GDS Viewer](https://gds-viewer.tinytapeout.com/) or [Tiny Tapeout GDS Explorer](https://gds-explorer.tinytapeout.com/).
+          - **GitHub Pages Deployment:** Requires GitHub Pages enabled (`Settings → Pages → Source: GitHub Actions`).
           EOF
           fi
