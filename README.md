@@ -20,6 +20,12 @@ Dirancang oleh **Ridho Prastyojati** (Departemen Teknik Elektro, Universitas Dip
 
 > **Tape-out Clean Sign-Off:** `0` Magic DRC · `0` KLayout DRC · `0` Route DRC · `0` Netgen LVS · `0` GDS XOR · `0` Antenna violations · `0` Setup/Hold violations across all **9 PVT corners** (`40 MHz` target; $f_{\max,\text{nom}} \approx 85.3\text{ MHz}$, $f_{\max,\text{worst-SS}} \approx 43.0\text{ MHz}$).
 
+### Interactive 3D Silicon Viewer (SKY130A WebGL)
+- **Via GitHub Actions (`3D GDS Viewer` workflow):** otomatis mengemas `04_asic_gdsii_librelane/yekvo8.oas` (`635 KB`, dikonversi via KLayout 0.30.7) menjadi artifact `yekvo8_3d_viewer_bundle` dan men-deploy ke GitHub Pages (begitu repo **Public** & *Settings → Pages → Source: GitHub Actions* aktif):
+  - **Open 3D Viewer:** [gds-viewer.tinytapeout.com (SKY130A)](https://gds-viewer.tinytapeout.com/?pdk=sky130A&model=https%3A%2F%2Fridhoja1.github.io%2Fyekvo8051-8isa-sky130a_RidhoJati%2Fyekvo8.oas)
+  - **Open in Tiny Tapeout Explorer:** [gds-explorer.tinytapeout.com (SKY130A)](https://gds-explorer.tinytapeout.com/viewer?file=https%3A%2F%2Fridhoja1.github.io%2Fyekvo8051-8isa-sky130a_RidhoJati%2Fyekvo8.oas&pdk=sky130A)
+- **Saat repo masih `PRIVATE` (langsung pakai sekarang):** buka [gds-viewer.tinytapeout.com](https://gds-viewer.tinytapeout.com/), pilih PDK `sky130A`, lalu drag-and-drop file [`04_asic_gdsii_librelane/yekvo8.oas`](04_asic_gdsii_librelane/yekvo8.oas) (`635 KB`).
+
 ---
 
 ## 1. Key ASIC Sign-Off Metrics (`yekvo8`)
@@ -111,7 +117,9 @@ Dirancang oleh **Ridho Prastyojati** (Departemen Teknik Elektro, Universitas Dip
 ├── README.md                                        # Dokumentasi utama & galeri visual GitHub
 ├── README_HASIL_DESAIN_8051.md                      # Laporan teknis lengkap (Bahasa Indonesia)
 ├── LICENSE                                          # MIT License
-├── .github/workflows/rtl_ci.yml                     # GitHub Actions CI (Icarus Verilog + Yosys)
+├── .github/workflows/
+│   ├── rtl_ci.yml                                   # GitHub Actions CI (Icarus Verilog + Yosys)
+│   └── gds_3d_viewer.yml                            # GitHub Actions 3D GDS Viewer + Pages deploy
 ├── 01_pre_rtl_model/
 │   ├── run_pre_rtl_and_diagrams.py                  # Model ISA, symbolic datapath, audit Liberty
 │   ├── pre_rtl_verification_report.json             # Laporan JSON pre-RTL & audit Liberty SKY130A
@@ -132,7 +140,7 @@ Dirancang oleh **Ridho Prastyojati** (Departemen Teknik Elektro, Universitas Dip
 │   └── yosys_synthesis.log / opensta_25ns.log       # Laporan statistik gate, area, timing, daya
 └── 04_asic_gdsii_librelane/
     ├── config.json / run_librelane_gds.sh           # Konfigurasi & runner LibreLane 3.0.16
-    ├── yekvo8.gds                                   # Layout fisik GDSII SKY130A (12.7 MB)
+    ├── yekvo8.gds / yekvo8.oas                      # Layout fisik GDSII (12.7 MB) & OASIS 3D (635 KB)
     ├── yekvo8_gds_hd.png                            # Render HD 2400×2400 layout GDSII (KLayout)
     ├── yekvo8.def / yekvo8.lef                      # Physical DEF & abstract LEF
     ├── yekvo8.nl.v / yekvo8.pnl.v                   # Post-PnR gate & powered netlists

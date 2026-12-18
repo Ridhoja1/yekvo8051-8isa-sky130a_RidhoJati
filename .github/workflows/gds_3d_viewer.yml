@@ -1,0 +1,100 @@
+name: 3D GDS Viewer (Tiny Tapeout WebGL)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-3d-viewer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify OASIS & GDSII artifacts
+        run: |
+          test -f 04_asic_gdsii_librelane/yekvo8.oas
+          test -f 04_asic_gdsii_librelane/yekvo8.gds
+          test -f 04_asic_gdsii_librelane/yekvo8_gds_hd.png
+          ls -lh 04_asic_gdsii_librelane/yekvo8.oas 04_asic_gdsii_librelane/yekvo8.gds 04_asic_gdsii_librelane/yekvo8_gds_hd.png
+
+      - name: Package gh-pages 3D viewer bundle
+        run: |
+          mkdir -p gh-pages
+          cp 04_asic_gdsii_librelane/yekvo8.oas gh-pages/yekvo8.oas
+          cp 04_asic_gdsii_librelane/yekvo8.gds gh-pages/yekvo8.gds
+          cp 04_asic_gdsii_librelane/yekvo8_gds_hd.png gh-pages/gds_render.png
+          cat << 'EOF' > gh-pages/index.html
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8">
+            <meta http-equiv="X-UA-Compatible" content="IE=edge">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>YEKVO8051 (yekvo8) SKY130A — 3D GDS Viewer</title>
+          </head>
+          <body>
+            <p>Redirecting to Tiny Tapeout SKY130A 3D GDS Viewer...</p>
+            <script>
+              const base = location.href.replace(/\/index\.html$/, '').replace(/\/$/, '');
+              location.href = "https://gds-viewer.tinytapeout.com/?pdk=sky130A&model=" + encodeURIComponent(base + "/yekvo8.oas");
+            </script>
+          </body>
+          </html>
+          EOF
+
+      - name: Upload downloadable 3D viewer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: yekvo8_3d_viewer_bundle
+          path: gh-pages/
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: gh-pages
+
+      - name: Deploy to GitHub Pages (active once repo is Public & Pages Source = GitHub Actions)
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Publish 3D Viewer Summary
+        run: |
+          PAGE_URL="${{ steps.deployment.outputs.page_url }}"
+          PAGE_URL="${PAGE_URL%/}"
+          if [ -n "$PAGE_URL" ]; then
+            cat << EOF >> "$GITHUB_STEP_SUMMARY"
+          # YEKVO8051 (yekvo8) — SKY130A 3D Silicon Viewer
+
+          - **3D WebGL Viewer:** [Open 3D Viewer](https://gds-viewer.tinytapeout.com/?pdk=sky130A&model=${PAGE_URL}/yekvo8.oas)
+          - **Tiny Tapeout Explorer:** [Open in GDS Explorer](https://gds-explorer.tinytapeout.com/viewer?file=${PAGE_URL}/yekvo8.oas&pdk=sky130A)
+          - **Direct Pages Redirect:** [${PAGE_URL}](${PAGE_URL})
+
+          ## 2D HD Layout Preview
+          ![yekvo8 SKY130A Layout](${PAGE_URL}/gds_render.png)
+          EOF
+          else
+            cat << 'EOF' >> "$GITHUB_STEP_SUMMARY"
+          # YEKVO8051 (yekvo8) — 3D Viewer Bundle Ready
+
+          Artifact `yekvo8_3d_viewer_bundle` (`yekvo8.oas`, `yekvo8.gds`, `gds_render.png`, `index.html`) telah berhasil dibangun.
+
+          > **Catatan GitHub Pages:** Deploy Pages otomatis aktif begitu repo diubah ke **Public** dan **Settings → Pages → Source** diset ke **GitHub Actions** (lalu klik *Re-run all jobs*).
+          >
+          > **Cara lihat 3D sekarang juga (saat repo masih Private):**
+          > 1. Download `04_asic_gdsii_librelane/yekvo8.oas` (`635 KB`) atau artifact `yekvo8_3d_viewer_bundle`.
+          > 2. Buka [gds-viewer.tinytapeout.com](https://gds-viewer.tinytapeout.com/) (atau [gds-explorer.tinytapeout.com](https://gds-explorer.tinytapeout.com/)).
+          > 3. Pilih PDK **`sky130A`** lalu drag-and-drop `yekvo8.oas`.
+          EOF
+          fi
